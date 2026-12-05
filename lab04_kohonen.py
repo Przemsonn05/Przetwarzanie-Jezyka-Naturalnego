@@ -1,21 +1,21 @@
 """
 LAB 4 (analiza semantyczna) - klasyfikator semantyczny rzeczowników oparty na sieci Kohonena.
 
-Idea (hipoteza dystrybucyjna): znaczenie rzeczownika poznajemy po czasownikach, których jest
+Idea (hipoteza dystrybucyjna): znaczenie rzeczownika poznaje się po czasownikach, których jest
 dopełnieniem. "Jeść chleb / ser / mięso", "pić wodę / kawę / wino", "grać mecz / rolę":
 rzeczowniki z jednego pola semantycznego łączą się z tymi samymi czasownikami, więc mają
 podobne wektory, a sieć Kohonena powinna sama (bez nauczyciela) umieścić je w tym samym
 albo sąsiednim neuronie.
 
 Kroki:
-  1. Z korpusu sparsowanego (lab04_parsowanie.py) bierzemy frazy VO - pary czasownik ->
+  1. Z korpusu sparsowanego (lab04_parsowanie.py) biorę frazy VO - pary czasownik ->
      dopełnienie bliższe (relacja 'obj', np. "попио воду" -> obj(попити, вода)).
-  2. Wybieramy 100 czasowników przechodnich (najczęściej mających dopełnienie rzeczownikowe)
+  2. Wybieram 100 czasowników przechodnich (najczęściej mających dopełnienie rzeczownikowe)
      i 1000 rzeczowników najczęściej występujących jako ich dopełnienie.
   3. Każdy rzeczownik = wektor o 100 składowych: składowa j = liczba wystąpień frazy VO
      (j-ty czasownik + ten rzeczownik). 1000 wektorów = zbiór treningowy.
-  4. Uczymy sieć Kohonena z 50 neuronami (siatka 5 x 10).
-  5. Analizujemy klastry: które rzeczowniki trafiły do każdego neuronu, czy tworzą jednorodne
+  4. Uczę sieć Kohonena z 50 neuronami (siatka 5 x 10).
+  5. Analizuję klastry: które rzeczowniki trafiły do każdego neuronu, czy tworzą jednorodne
      pole semantyczne, ile pól powstało, które neurony niczego się nie nauczyły (martwe).
 
 Wyniki: wyniki/lab04/ (raport.txt, CSV, wykresy PNG, podsumowanie.json).
@@ -29,7 +29,7 @@ from collections import Counter, defaultdict
 
 import matplotlib
 
-matplotlib.use("Agg")  # wykresy zapisujemy do plików, bez otwierania okien
+matplotlib.use("Agg")  # wykresy zapisuję do plików, bez otwierania okien
 import matplotlib.patheffects as pe
 import matplotlib.pyplot as plt
 import numpy as np

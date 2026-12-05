@@ -1,7 +1,7 @@
 """
 LAB 4, krok 1 - analiza składniowa korpusu (biblioteka stanza, model języka serbskiego).
 
-Po co? Żeby wybrać czasowniki PRZECHODNIE i ich dopełnienia, musimy wiedzieć dla każdego
+Po co? Żeby wybrać czasowniki PRZECHODNIE i ich dopełnienia, muszę wiedzieć dla każdego
 wyrazu w zdaniu:
   - jaką jest częścią mowy (rzeczownik NOUN, czasownik VERB, ...),
   - jaka jest jego forma podstawowa - lemat (np. цркву -> црква, подигао -> подићи),
@@ -42,7 +42,7 @@ LATIN = ["a", "b", "v", "g", "d", "đ", "e", "ž", "z", "i", "j", "k", "l", "lj"
          "n", "nj", "o", "p", "r", "s", "t", "ć", "u", "f", "h", "c", "č", "dž", "š"]
 CYR_TO_LAT = dict(zip(SERBIAN_ALPHABET, LATIN))
 CYR_TO_LAT.update({c.upper(): l.capitalize() for c, l in zip(SERBIAN_ALPHABET, LATIN)})
-# Przy zamianie odwrotnej najpierw sprawdzamy dwuznaki (lj, nj, dž), potem pojedyncze litery
+# Przy zamianie odwrotnej najpierw sprawdzam dwuznaki (lj, nj, dž), potem pojedyncze litery
 LAT_TO_CYR = sorted(((l, c) for c, l in zip(SERBIAN_ALPHABET, LATIN)), key=lambda x: -len(x[0]))
 LAT_PATTERN = re.compile("|".join(re.escape(l) for l, _ in LAT_TO_CYR))
 LAT_MAP = dict(LAT_TO_CYR)
@@ -113,7 +113,7 @@ def parse_corpus(raw_file, parsed_file):
 
     with open(raw_file, encoding="utf-8") as f:
         raw = f.read()
-    # Usuwamy nagłówki sekcji Wikipedii ("== Историја ==") - to nie są zdania
+    # Usuwam nagłówki sekcji Wikipedii ("== Историја ==") - to nie są zdania
     raw = re.sub(r"^=+.*?=+\s*$", "", raw, flags=re.MULTILINE)
     chunks = split_chunks(raw, CHUNK_SIZE)
 

@@ -3,7 +3,7 @@ Leksykon generatora zdań SVO języka serbskiego (lab05_generator_svo.py).
 
 Wyrazy zapisane są ŁACINKĄ (serbska łacinka jest jednoznacznie przepisywalna na cyrylicę,
 a w łacince łatwiej kontrolować odmianę); generator wypisuje zdania cyrylicą i łacinką.
-Używamy wymowy ekawskiej (standard w Serbii: mleko, devojka, videti).
+Używam wymowy ekawskiej (standard w Serbii: mleko, devojka, videti).
 
 Klasy semantyczne (ograniczenia selekcyjne - żeby zdania miały sens, np. "pas jede meso",
 a nie "knjiga jede psa"):

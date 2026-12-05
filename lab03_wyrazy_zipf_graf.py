@@ -2,12 +2,12 @@
 LAB 3 - wyrazy pokrywające 90% tekstu, prawo Zipfa, graf wyrazów sąsiadujących.
 
 Kroki:
-  1. Liczymy, ile razy występuje każdy wyraz, sortujemy od najczęstszego i dodajemy
+  1. Liczę, ile razy występuje każdy wyraz, sortuję od najczęstszego i dodaję
      ich udziały, aż razem dadzą 90% tekstu -> tyle wyrazów "pokrywa" 90% tekstu.
   2. Prawo Zipfa: częstość wyrazu f jest odwrotnie proporcjonalna do jego miejsca
-     w rankingu r, czyli f(r) ~ C / r^s, s ~ 1. Wyznaczamy s i C z wykresu log-log.
+     w rankingu r, czyli f(r) ~ C / r^s, s ~ 1. Wyznaczam s i C z wykresu log-log.
   3. Graf: węzeł = wyraz, krawędź = dwa wyrazy stały w tekście obok siebie.
-     Dla każdego węzła zliczamy krawędzie (sąsiadów). 100 wyrazów z największą
+     Dla każdego węzła zliczam krawędzie (sąsiadów). 100 wyrazów z największą
      liczbą sąsiadów to RDZEŃ grafu.
 
 Wyniki: wyniki/lab03/ (raport.txt, tabele CSV, wykresy PNG, graf w formacie GEXF dla programu Gephi).
@@ -17,7 +17,7 @@ from collections import Counter, defaultdict
 
 import matplotlib
 
-matplotlib.use("Agg")  # wykresy zapisujemy do plików, bez otwierania okien
+matplotlib.use("Agg")  # wykresy zapisuję do plików, bez otwierania okien
 import matplotlib.pyplot as plt
 import networkx as nx
 import numpy as np
@@ -122,7 +122,7 @@ def zipf_analysis(counts):
     s, C, r2 = fit(freqs > 0)
     predicted = C / ranks ** s
     # Wyrazy występujące raz tworzą długi poziomy "ogon", który zaniża wykładnik,
-    # dlatego liczymy też dopasowanie tylko dla wyrazów z f >= 2
+    # dlatego liczę też dopasowanie tylko dla wyrazów z f >= 2
     no_hapax = freqs >= 2
     s2, C2, r2_2 = fit(no_hapax)
 
@@ -206,14 +206,14 @@ def neighbour_graph(words, counts):
     section("CZĘŚĆ 3: GRAF WYRAZÓW SĄSIADUJĄCYCH I RDZEŃ")
 
     # Węzeł = wyraz, krawędź = dwa wyrazy wystąpiły w tekście obok siebie.
-    # Krawędzie wychodzące z węzła liczymy w wersji skierowanej (następniki)
+    # Krawędzie wychodzące z węzła liczę w wersji skierowanej (następniki)
     # oraz nieskierowanej (wszyscy różni sąsiedzi – poprzednicy i następniki).
     successors = defaultdict(set)
     predecessors = defaultdict(set)
     edge_weights = Counter()
     for a, b in zip(words, words[1:]):
         if a == b:
-            continue  # pomijamy pętle (ten sam wyraz dwa razy z rzędu)
+            continue  # pomijam pętle (ten sam wyraz dwa razy z rzędu)
         successors[a].add(b)
         predecessors[b].add(a)
         edge_weights[tuple(sorted((a, b)))] += 1

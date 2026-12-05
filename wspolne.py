@@ -40,7 +40,7 @@ def results_dir(name):
 
 
 def setup_console():
-    """Konsola Windows domyślnie nie wyświetla cyrylicy - przełączamy ją na UTF-8."""
+    """Konsola Windows domyślnie nie wyświetla cyrylicy - przełączam ją na UTF-8."""
     sys.stdout.reconfigure(encoding="utf-8")
 
 

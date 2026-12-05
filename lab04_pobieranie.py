@@ -5,16 +5,16 @@ Dlaczego osobny korpus? Zadanie wymaga przeanalizowania co najmniej 1000 rzeczow
 na podstawie ich wystąpień jako dopełnienie bliższe 100 czasowników przechodnich.
 Korpus z lab 1 (ok. 150 tys. wyrazów, głównie historia i geografia Serbii) daje tylko
 ok. 900 takich rzeczowników, w większości z jednym wystąpieniem - za mało, żeby sieć
-mogła odróżnić pola znaczeniowe. Dlatego pobieramy ok. 8 mln znaków z artykułów
+mogła odróżnić pola znaczeniowe. Dlatego pobieram ok. 8 mln znaków z artykułów
 o RÓŻNEJ tematyce (jedzenie, zwierzęta, rośliny, ubrania, budynki, pojazdy, muzyka,
 medycyna, sport, technika, gospodarka, wojsko...). Różnorodność tematów jest potrzebna,
 żeby w korpusie w ogóle pojawiły się różne pola semantyczne.
 
 Kroki:
-  1. pobieramy artykuły z listy SEED_TITLES (po kilka z każdej dziedziny),
-  2. z każdego z nich bierzemy kilka losowych linków do innych artykułów (ta sama dziedzina),
-  3. pomijamy artykuły krótkie, listy, artykuły już obecne w korpusie z lab 1,
-  4. kończymy po zebraniu TARGET_LENGTH znaków.
+  1. pobieram artykuły z listy SEED_TITLES (po kilka z każdej dziedziny),
+  2. z każdego z nich biorę kilka losowych linków do innych artykułów (ta sama dziedzina),
+  3. pomijam artykuły krótkie, listy, artykuły już obecne w korpusie z lab 1,
+  4. kończę po zebraniu TARGET_LENGTH znaków.
 
 Wynik: dane/surowy_semantyka.txt (tekst) i dane/artykuly_semantyka.txt (lista artykułów).
 Gotowy plik jest w repozytorium; skrypt pobiera od nowa tylko z opcją --od-nowa.
@@ -32,10 +32,10 @@ HEADERS = {"User-Agent": "NLP_Student_Project_Script/1.0 (studia_nlp@example.com
 TARGET_LENGTH = 8_000_000
 MIN_ARTICLE_LENGTH = 4000
 LINKS_PER_SEED = 12
-MAX_TRIES_PER_SEED = 40   # ile linków danego artykułu najwyżej sprawdzamy
+MAX_TRIES_PER_SEED = 40   # ile linków danego artykułu najwyżej sprawdzam
 SEED = 7
 
-# Artykuły startowe pogrupowane według dziedzin (pola semantyczne, które chcemy mieć w korpusie)
+# Artykuły startowe pogrupowane według dziedzin (pola semantyczne, które chcę mieć w korpusie)
 SEED_TITLES = {
     "jedzenie i napoje": ["Храна", "Хлеб", "Сир", "Месо", "Млеко", "Вино", "Пиво", "Кафа", "Чај", "Шећер",
                           "Со", "Јаје", "Мед", "Воће", "Поврће", "Кромпир", "Пшеница", "Кукуруз", "Пиринач",
@@ -112,7 +112,7 @@ def fetch_links(title):
 
 
 def good_link(title):
-    """Odrzucamy listy, lata, daty i ujednoznacznienia - zwykle mało zdań z czasownikami."""
+    """Odrzucam listy, lata, daty i ujednoznacznienia - zwykle mało zdań z czasownikami."""
     return not (re.search(r"\d", title) or "(вишезначна" in title
                 or title.startswith(("Списак", "Листа", "Категорија", "Шаблон")))
 
@@ -173,7 +173,7 @@ def main():
         links = [l for l in fetch_links(title) if good_link(l)]
         rng.shuffle(links)
         added = 0
-        for link in links[:MAX_TRIES_PER_SEED]:  # linki to często krótkie zalążki - ograniczamy próby
+        for link in links[:MAX_TRIES_PER_SEED]:  # linki to często krótkie zalążki - ograniczam próby
             if added >= LINKS_PER_SEED or length >= TARGET_LENGTH:
                 break
             added += take(link, domain)

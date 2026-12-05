@@ -1,8 +1,8 @@
 """
 LAB 1 - wybór języka i przygotowanie korpusu.
 
-Język: serbski (cyrylica). Tekst pobieramy z serbskiej Wikipedii, a potem czyścimy:
-zostawiamy WYŁĄCZNIE wyrazy złożone z 30 liter serbskiego alfabetu.
+Język: serbski (cyrylica). Tekst pobieram z serbskiej Wikipedii, a potem czyszczę:
+zostawiam WYŁĄCZNIE wyrazy złożone z 30 liter serbskiego alfabetu.
 
 Kroki:
   1. pobranie artykułów z Wikipedii (do ok. 1 mln znaków) -> dane/surowy_serbski.txt
@@ -26,13 +26,13 @@ from wspolne import (ARTICLES_FILE, CLEAN_FILE, DATA_DIR, RAW_FILE, SERBIAN_ALPH
                      report_to, results_dir)
 
 API_URL = "https://sr.wikipedia.org/w/api.php"
-TARGET_LENGTH = 1_000_000      # ile znaków tekstu chcemy pobrać
-MIN_ARTICLE_LENGTH = 5000      # krótsze artykuły to zwykle szablonowe zalążki - pomijamy je
+TARGET_LENGTH = 1_000_000      # ile znaków tekstu chcę pobrać
+MIN_ARTICLE_LENGTH = 5000      # krótsze artykuły to zwykle szablonowe zalążki - pomijam je
 
 # Wikipedia wymaga przedstawienia się w nagłówku, inaczej szybko odrzuca zapytania (błąd 429)
 HEADERS = {"User-Agent": "NLP_Student_Project_Script/1.0 (studia_nlp@example.com) python-requests"}
 
-# Lista artykułów z różnych dziedzin (pobierane po kolei, aż zbierzemy TARGET_LENGTH znaków)
+# Lista artykułów z różnych dziedzin (pobierane po kolei, aż zbiorę TARGET_LENGTH znaków)
 TITLES = [
     "Србија", "Историја_Србије", "Београд", "Нови_Сад", "Ниш", "Крагујевац",
     "Војводина", "Косово_и_Метохија", "Црна_Гора", "Босна_и_Херцеговина",
@@ -58,7 +58,7 @@ TITLES = [
 # 1. Pobieranie tekstu z Wikipedii
 # ---------------------------------------------------------------------------
 def api_get(params):
-    """Jedno zapytanie do API Wikipedii; przy błędzie 429 czekamy 5 s i próbujemy ponownie."""
+    """Jedno zapytanie do API Wikipedii; przy błędzie 429 czekam 5 s i próbuję ponownie."""
     import requests  # potrzebne tylko przy pobieraniu
 
     params = {"action": "query", "format": "json", "redirects": 1, **params}

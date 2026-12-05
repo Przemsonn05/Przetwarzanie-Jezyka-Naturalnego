@@ -8,7 +8,7 @@ Kroki:
   4. kody Huffmana dla każdej litery i średnia długość kodu  L = suma(p * długość_kodu),
   5. porównanie L z entropią H (powinno być H <= L < H + 1).
 
-Liczymy dwa warianty: same litery (30 symboli) oraz litery ze spacją (31 symboli).
+Liczę dwa warianty: same litery (30 symboli) oraz litery ze spacją (31 symboli).
 Wyniki: wyniki/lab02/ (raport.txt, tabele CSV, wykresy PNG).
 """
 import heapq
@@ -18,7 +18,7 @@ from collections import Counter
 
 import matplotlib
 
-matplotlib.use("Agg")  # wykresy zapisujemy do plików, bez otwierania okien
+matplotlib.use("Agg")  # wykresy zapisuję do plików, bez otwierania okien
 import matplotlib.pyplot as plt
 
 from wspolne import CLEAN_FILE, SERBIAN_ALPHABET, report_to, results_dir
@@ -52,12 +52,12 @@ def huffman_codes(stats, steps=None):
     """
     Algorytm Huffmana:
       - każdy znak to osobne "drzewko" o wadze równej liczbie wystąpień,
-      - w pętli bierzemy DWA drzewka o najmniejszych wagach i łączymy je w jedno
-        (lewej gałęzi dopisujemy na początku kodu 0, prawej 1),
-      - kończymy, gdy zostanie jedno drzewo. Częste znaki są łączone późno,
+      - w pętli biorę DWA drzewka o najmniejszych wagach i łączę je w jedno
+        (lewej gałęzi dopisuję na początku kodu 0, prawej 1),
+      - kończę, gdy zostanie jedno drzewo. Częste znaki są łączone późno,
         więc dostają krótkie kody, a rzadkie - długie.
     Kolejka priorytetowa (heapq) zawsze oddaje drzewko o najmniejszej wadze.
-    Jeśli podano listę `steps`, zapisujemy w niej kolejne połączenia (do przykładu w sprawozdaniu).
+    Jeśli podano listę `steps`, zapisuję w niej kolejne połączenia (do przykładu w sprawozdaniu).
     """
     heap = [(n, i, {ch: ""}) for i, (ch, n, _) in enumerate(stats)]
     heapq.heapify(heap)
@@ -80,7 +80,7 @@ def huffman_codes(stats, steps=None):
 
 
 def huffman_decode(bits, codes):
-    """Dekodowanie: czytamy bity, aż uzbierany ciąg będzie czyimś kodem (kod jest prefiksowy)."""
+    """Dekodowanie: czytam bity, aż uzbierany ciąg będzie czyimś kodem (kod jest prefiksowy)."""
     reverse = {code: ch for ch, code in codes.items()}
     out, buf = [], ""
     for b in bits:
@@ -121,7 +121,7 @@ def analyze(text, title):
     print("-" * len(header))
     print(f"    | {'SUMA':<11} | {total:>8} | {100:>10.4f} | {1:>8.5f} |\n")
 
-    # Kodujemy cały tekst i dekodujemy go z powrotem - musi wyjść to samo
+    # Koduję cały tekst i dekoduję go z powrotem - musi wyjść to samo
     encoded = "".join(codes[ch] for ch in text)
     decoded_ok = huffman_decode(encoded, codes) == text
 

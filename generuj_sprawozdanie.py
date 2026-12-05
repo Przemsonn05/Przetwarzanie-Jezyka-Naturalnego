@@ -277,7 +277,7 @@ def draw_som_idea(path, noun, components, rows=5, cols=10):
         ax.text(1.8, y, v, va="center", fontsize=9)
         ax.text(5.4, y, x, va="center", ha="right", fontsize=9)
     ax.annotate("", xy=(9.8, 5.0), xytext=(6.2, 5.0), arrowprops=dict(arrowstyle="->", lw=2))
-    ax.text(8.0, 5.4, "szukamy\nnajbardziej\npodobnego\nneuronu", ha="center", fontsize=8.5)
+    ax.text(8.0, 5.4, "szukam\nnajbardziej\npodobnego\nneuronu", ha="center", fontsize=8.5)
 
     ax = axes[1]
     bmu, sigma = (rows // 2, cols // 3), 1.6
@@ -366,7 +366,7 @@ def introduction():
 
     p("Słowniczek pojęć", "h2")
     rows = [["Pojęcie", "Wyjaśnienie"],
-            ["korpus", "duży zbiór tekstu przygotowany do analizy; u nas: same wyrazy z liter serbskiego alfabetu"],
+            ["korpus", "duży zbiór tekstu przygotowany do analizy; w tej pracy: same wyrazy z liter serbskiego alfabetu"],
             ["token / typ", "token to każde wystąpienie wyrazu w tekście, typ to różny wyraz "
                             "(w zdaniu „и ја и ти” są 4 tokeny i 3 typy)"],
             ["lemat", "forma podstawowa wyrazu, np. цркву, цркве, црквом → црква (cerkiew)"],
@@ -390,7 +390,7 @@ def introduction():
             ["zdanie SVO", "zdanie o szyku podmiot (S) – orzeczenie (V) – dopełnienie (O)"],
             ["enklityka", "krótki wyraz bez akcentu (сам, је, га, се, ће), który w serbskim stoi na drugim "
                           "miejscu w zdaniu"],
-            ["wektor cech", "opis obiektu listą liczb; u nas rzeczownik = 100 liczb (po jednej na czasownik)"],
+            ["wektor cech", "opis obiektu listą liczb; w tej pracy rzeczownik = 100 liczb (po jednej na czasownik)"],
             ["sieć Kohonena (SOM)", "sieć neuronowa ucząca się bez nauczyciela, która układa podobne "
                                     "obiekty w tych samych lub sąsiednich neuronach"],
             ["neuron zwycięski (BMU)", "neuron sieci najbardziej podobny do danego wektora wejściowego"]]
@@ -413,10 +413,10 @@ def lab1():
     box("W prostych słowach",
         "Komputer ma liczyć litery i wyrazy, więc tekst musi być „czysty”. Gdyby zostały w nim "
         "kropki, cyfry albo angielskie słowa, zafałszowałyby statystyki: kropka liczyłaby się jako "
-        "litera, a „1389” jako wyraz. Dlatego zostawiamy tylko 30 małych liter serbskiej cyrylicy "
+        "litera, a „1389” jako wyraz. Dlatego zostawiam tylko 30 małych liter serbskiej cyrylicy "
         "oddzielonych pojedynczymi spacjami.")
 
-    p("1.1. Jak to zrobiliśmy", "h2")
+    p("1.1. Jak to zrobiłem", "h2")
     steps([
         f"<b>Pobranie tekstu.</b> Skrypt {mono('lab01.py')} pobiera artykuły z serbskiej Wikipedii "
         "przez oficjalne API (sam tekst, bez kodu strony), aż zbierze ok. 1 000 000 znaków. "
@@ -424,9 +424,9 @@ def lab1():
         "zapytaniami czeka 1,5 s, żeby nie obciążać serwera.",
         "<b>Zamiana na małe litery</b> – „Србија” i „србија” to ten sam wyraz.",
         "<b>Usunięcie znaków spoza alfabetu</b> – każdy znak, który nie jest jedną z 30 liter "
-        f"({mono(SERBIAN_ALPHABET)}), zamieniamy na spację. Jedno wyrażenie regularne "
+        f"({mono(SERBIAN_ALPHABET)}), zamieniam na spację. Jedno wyrażenie regularne "
         f"{mono('[^абв…ш]')} usuwa naraz cyfry, interpunkcję, symbole, łacinkę i grekę.",
-        "<b>Zwinięcie spacji</b> – kilka spacji lub nowych linii z rzędu zamieniamy na jedną spację.",
+        "<b>Zwinięcie spacji</b> – kilka spacji lub nowych linii z rzędu zamieniam na jedną spację.",
         "<b>Kontrola</b> – skrypt liczy, ile znaków każdego rodzaju usunął, i sprawdza, "
         "czy w wyniku zostały tylko litery i spacje.",
     ])
@@ -477,13 +477,13 @@ def lab2():
       "Huffmana i porównać je z entropią.")
     box("W prostych słowach",
         "Komputer zapisuje każdą literę jako ciąg zer i jedynek (bitów). Gdyby każda z 30 liter "
-        "miała kod tej samej długości, potrzebowalibyśmy 5 bitów na literę (2<super>5</super> = 32 ≥ 30). "
+        "miała kod tej samej długości, potrzeba by było 5 bitów na literę (2<super>5</super> = 32 ≥ 30). "
         "Litery nie są jednak równie częste: „а” pojawia się ponad 600 razy częściej niż „џ”. "
         "<b>Kod Huffmana</b> wykorzystuje to i daje częstym literom krótkie kody, a rzadkim długie, "
         "więc średnio wychodzi mniej bitów. <b>Entropia</b> mówi, ile bitów na literę wystarczy "
-        "w najlepszym możliwym przypadku. Porównujemy więc, jak blisko tego ideału jest Huffman.")
+        "w najlepszym możliwym przypadku. Porównuję więc, jak blisko tego ideału jest Huffman.")
 
-    p("2.1. Jak to zrobiliśmy", "h2")
+    p("2.1. Jak to zrobiłem", "h2")
     steps([
         f"Skrypt {mono('lab02_entropia_huffman.py')} wczytuje korpus i jeszcze raz sprawdza, że nie "
         "ma w nim żadnego znaku spoza alfabetu i spacji. Wynik: brak obcych znaków, występują "
@@ -530,8 +530,8 @@ def lab2():
       "tym więcej niesie informacji i tym dłuższy może być jego kod. Entropia jest średnią z tych "
       "długości, ważoną częstością znaków.")
     p("<b>Algorytm Huffmana</b> (D. Huffman, 1952): (1) każdy znak to osobny węzeł z wagą równą "
-      "liczbie wystąpień; (2) bierzemy dwa węzły o najmniejszych wagach i łączymy je w nowy węzeł "
-      "o sumie wag; (3) powtarzamy, aż zostanie jeden węzeł (korzeń drzewa). Kod znaku to droga "
+      "liczbie wystąpień; (2) biorę dwa węzły o najmniejszych wagach i łączę je w nowy węzeł "
+      "o sumie wag; (3) powtarzam, aż zostanie jeden węzeł (korzeń drzewa). Kod znaku to droga "
       "od korzenia do znaku: krok w lewo = 0, w prawo = 1. Częste znaki są łączone na końcu, "
       "więc leżą blisko korzenia i mają krótkie kody.")
     word = "абракадабра"
@@ -542,7 +542,7 @@ def lab2():
     ex_L = sum(q * len(ex_codes[ch]) for ch, _, q in ex_stats)
     p(f"Przykład dla słowa <b>„{word}”</b> ({ex_n} liter): "
       + ", ".join(f"{ch} × {c}" for ch, c, _ in ex_stats) + ".")
-    rows = [["Krok", "Łączymy węzeł", "waga", "z węzłem", "waga", "Nowy węzeł (suma)"]]
+    rows = [["Krok", "Łączę węzeł", "waga", "z węzłem", "waga", "Nowy węzeł (suma)"]]
     for i, (a, wa, b, wb, s) in enumerate(ex_steps, 1):
         rows.append([i, "{" + ", ".join(a) + "}", wa, "{" + ", ".join(b) + "}", wb, s])
     table(rows, [1.2 * cm, 3.5 * cm, 1.4 * cm, 3.5 * cm, 1.4 * cm, 3.5 * cm],
@@ -605,8 +605,8 @@ def lab3():
 
     p("3.1. Wyrazy pokrywające 90% tekstu", "h2")
     box("W prostych słowach",
-        "Ustawiamy wyrazy od najczęstszego i dodajemy ich udziały w tekście: „и” to 4,8% tekstu, "
-        "„и” + „је” to już 8,8%, i tak dalej. Szukamy momentu, w którym suma przekroczy 90%. "
+        "Ustawiam wyrazy od najczęstszego i dodaję ich udziały w tekście: „и” to 4,8% tekstu, "
+        "„и” + „је” to już 8,8%, i tak dalej. Szukam momentu, w którym suma przekroczy 90%. "
         "Liczba wyrazów do tego miejsca mówi, ile słów trzeba znać, żeby rozumieć 90% słów "
         "w tekście.")
     p(f"Korpus zawiera {num(total)} {odmiana(total, 'wyraz', 'wyrazy', 'wyrazów')} (tokenów) i "
@@ -654,7 +654,7 @@ def lab3():
         "gdzie r to miejsce w rankingu, a f to częstość. Na wykresie w skali logarytmicznej "
         "(log-log) taka zależność jest linią prostą o nachyleniu −1.")
     p("Ogólniej: f(r) = C / r<super>s</super>. Po zlogarytmowaniu log f = log C − s · log r, "
-      "więc s i C wyznaczyliśmy regresją liniową (metodą najmniejszych kwadratów, "
+      "więc s i C wyznaczyłem regresją liniową (metodą najmniejszych kwadratów, "
       f"{mono('numpy.polyfit')}) na punktach (log r, log f).")
     table([["Dopasowanie", "Wykładnik s", "C", "R²"],
            [f"wszystkie wyrazy ({num(types)})", f"<b>{fmt(s, 4)}</b>", fmt(10 ** c, 1), fmt(r2, 4)],
@@ -685,14 +685,14 @@ def lab3():
     degrees = np.array([int(r["liczba_sasiadow"]) for r in deg])
     box("W prostych słowach",
         "Każdy wyraz to punkt (węzeł). Jeśli dwa wyrazy choć raz stoją w tekście obok siebie, "
-        "łączymy je kreską (krawędzią). Dla fragmentu „кнез лазар је подигао цркву” powstają "
+        "łączę je kreską (krawędzią). Dla fragmentu „кнез лазар је подигао цркву” powstają "
         "krawędzie кнез–лазар, лазар–је, је–подигао, подигао–цркву. Wyraz, z którego wychodzi "
         "najwięcej krawędzi, sąsiaduje z największą liczbą różnych wyrazów, więc jest „centralny” "
         "dla języka. 100 takich wyrazów to rdzeń grafu.")
-    p("Krawędzie zliczyliśmy na dwa sposoby. <b>Krawędzie wychodzące</b> z wyrazu w to różne "
+    p("Krawędzie zliczyłem na dwa sposoby. <b>Krawędzie wychodzące</b> z wyrazu w to różne "
       "wyrazy występujące bezpośrednio po nim; <b>wchodzące</b> to wyrazy występujące "
       "bezpośrednio przed nim. Liczba wszystkich różnych sąsiadów to liczba krawędzi "
-      "wychodzących z węzła w grafie nieskierowanym; według niej wyznaczyliśmy rdzeń. "
+      "wychodzących z węzła w grafie nieskierowanym; według niej wyznaczyłem rdzeń. "
       f"Graf zbudowano w {mono('lab03_wyrazy_zipf_graf.py')} (słowniki zbiorów sąsiadów, "
       "zapis do formatu GEXF biblioteką networkx).")
     table([["Wielkość", "Wartość"],
@@ -763,7 +763,7 @@ def lab4():
     box("W prostych słowach",
         "Rzeczownik można poznać po tym, z jakimi czasownikami się łączy. „Chleb”, „mięso” i „ser” "
         "się <i>je</i>, „wodę”, „kawę” i „wino” się <i>pije</i>, a „mecz” i „rolę” się <i>gra</i>. "
-        "Zapisujemy więc dla każdego rzeczownika 100 liczb: ile razy był dopełnieniem każdego ze 100 "
+        "Zapisuję więc dla każdego rzeczownika 100 liczb: ile razy był dopełnieniem każdego ze 100 "
         "czasowników. Rzeczowniki z jednego pola znaczeniowego mają podobne listy liczb. Sieć "
         "Kohonena to 50 „szufladek”, które – bez żadnej podpowiedzi – uczą się zbierać podobne "
         "rzeczowniki do jednej szufladki, a podobne szufladki układać obok siebie.")
@@ -808,11 +808,11 @@ def lab4():
 
     p("4.3. Wybór 100 czasowników przechodnich i 1000 rzeczowników", "h2")
     steps([
-        "Dla każdego czasownika liczymy, ile razy ma dopełnienie rzeczownikowe.",
-        "Czasownik uznajemy za <b>przechodni</b>, jeśli dopełnienie ma w co najmniej 20% wystąpień "
+        "Dla każdego czasownika liczę, ile razy ma dopełnienie rzeczownikowe.",
+        "Czasownik uznaję za <b>przechodni</b>, jeśli dopełnienie ma w co najmniej 20% wystąpień "
         "(odrzuca to błędy parsera, np. постати – stać się: „постао је краљ”).",
-        "Pomijamy czasowniki posiłkowe i modalne (бити, хтети, моћи, морати, требати).",
-        "Bierzemy <b>100 czasowników</b> o największej liczbie fraz VO, a potem <b>1000 rzeczowników</b>, "
+        "Pomijam czasowniki posiłkowe i modalne (бити, хтети, моћи, морати, требати).",
+        "Biorę <b>100 czasowników</b> o największej liczbie fraz VO, a potem <b>1000 rzeczowników</b>, "
         "które najczęściej są dopełnieniem tych czasowników.",
     ])
     data = [["Lp", "Czasownik", "VO", "Lp", "Czasownik", "VO"]]
@@ -833,7 +833,7 @@ def lab4():
     train = read_csv(os.path.join(R4, "zbior_treningowy.csv"))
     example = max(train[:60], key=lambda r: sum(1 for k, v in r.items() if k != "rzeczownik" and int(v) > 0))
     nz = sorted(((k, int(v)) for k, v in example.items() if k != "rzeczownik" and int(v) > 0), key=lambda x: -x[1])
-    p("Każdy rzeczownik zamieniamy na wektor x = (x<sub>1</sub>, …, x<sub>100</sub>), gdzie "
+    p("Każdy rzeczownik zamieniam na wektor x = (x<sub>1</sub>, …, x<sub>100</sub>), gdzie "
       "x<sub>j</sub> to liczba wystąpień frazy VO złożonej z j-tego czasownika i tego rzeczownika. "
       f"Przykład – wektor rzeczownika <b>{example['rzeczownik']}</b> ma {len(nz)} niezerowych składowych, "
       "największe: " + ", ".join(f"{k} = {v}" for k, v in nz[:10]) + "; pozostałe składowe to zera. "
@@ -846,7 +846,7 @@ def lab4():
         "zawierać) niewiele mówią o znaczeniu rzeczownika, więc dostają mniejszą wagę niż czasowniki "
         "wybiórcze (освојити – zdobyć, изазвати – wywołać). Bez tej wagi połowa neuronów była zdominowana "
         "przez имати i zawierała przypadkowe mieszaniny rzeczowników,",
-        "<b>normalizacja do długości 1</b> – porównujemy „profil” czasowników, a nie to, jak często "
+        "<b>normalizacja do długości 1</b> – porównuję „profil” czasowników, a nie to, jak często "
         "rzeczownik w ogóle występuje (rzadki i częsty rzeczownik z tym samym profilem są podobne).",
     ])
 
@@ -870,7 +870,7 @@ def lab4():
         "ma wektor wag w ∈ R<super>100</super>,",
         "inicjalizacja: małe losowe wagi (rozkład jednostajny 0–0,1, stałe ziarno – wynik powtarzalny),",
         f"{som['epoki']} epok; w każdej epoce wszystkie {len(train)} wektorów w losowej kolejności. Dla "
-        "wektora x szukamy neuronu zwycięskiego (BMU) – o najmniejszej odległości ‖x − w‖,",
+        "wektora x szukam neuronu zwycięskiego (BMU) – o najmniejszej odległości ‖x − w‖,",
         "aktualizacja wag: w ← w + η(t) · h(t) · (x − w), gdzie h = exp(−d² / 2σ(t)²) to "
         "„siła sąsiedztwa”, a d to odległość neuronu od zwycięzcy na siatce,",
         f"współczynnik uczenia η maleje z 0,5 do 0,01, a promień sąsiedztwa σ z {max(som['wiersze'], som['kolumny']) // 2} "
@@ -915,7 +915,7 @@ def lab4():
       "Klastry skupiają więc rzeczowniki o wyraźnie podobnych profilach czasowników.")
     mixed = [k for k, v in labels.items() if not v["jednorodny"]]
     no_field = [n["neuron"] for n in neurons if n["rzeczowniki"] and not n["pole_semantyczne"]]
-    p(f"<b>Pola semantyczne.</b> Zawartość każdego neuronu oceniliśmy ręcznie (tabela {counters['tab']}). "
+    p(f"<b>Pola semantyczne.</b> Zawartość każdego neuronu oceniłem ręcznie (tabela {counters['tab']}). "
       f"<b>{hom} klastrów jest jednorodnych</b> – ich rzeczowniki należą do wspólnego pola semantycznego; "
       f"{len(mixed)} klastrów jest mieszanych (da się wskazać dominujący motyw, ale rzeczowniki pochodzą z "
       f"różnych pól), a {len(no_field)} małe neurony (#{', #'.join(no_field)}) nie mają żadnego wspólnego "
@@ -1041,7 +1041,7 @@ def lab5():
     p("Serbski ma siedem czasów trybu oznajmującego, dwa czasy trybu przypuszczającego (potencijal) "
       "i tryb rozkazujący. Każdą formę można postawić w zdaniu oznajmującym lub pytającym "
       "(<i>да ли</i> …?) oraz twierdzącym lub przeczącym. Pięć „trybów” z polecenia "
-      "realizujemy więc jako trzy tryby gramatyczne × typ zdania × polaryzację, co daje także "
+      "realizuję więc jako trzy tryby gramatyczne × typ zdania × polaryzację, co daje także "
       "kombinacje (np. pytanie przeczące w potencjale).")
     example = [
         ("prezent", "czas teraźniejszy", "forma osobowa", "Ја читам књигу."),
@@ -1132,7 +1132,7 @@ def verification():
       "od nowa, najprostszą możliwą metodą, i porównuje ją z plikami wynikowymi. Poniżej "
       "wynik jego działania.")
     checks = run_checks()
-    rows = [["Lab", "Co sprawdzamy", "Wynik"]]
+    rows = [["Lab", "Co sprawdzam", "Wynik"]]
     for lab, name, ok, info in checks:
         rows.append([lab, name + (f" <font color='#666666'>({info})</font>" if info else ""),
                      "<font color='#1a7f37'><b>OK</b></font>" if ok else "<font color='#c00000'><b>BŁĄD</b></font>"])
@@ -1263,7 +1263,7 @@ KOHONEN_INTERPRETATION = (
     "<br/><b>Topologia.</b> Pokrewne pola leżą obok siebie: dwa neurony skutków negatywnych sąsiadują "
     "z procesami i zmianami, pola „prawa i status” i „nazwy otrzymywane” są w sąsiednich neuronach "
     "dolnego wiersza, a „państwa i instytucje” stykają się z „grupami i organizacjami”."
-    "<br/><b>Ograniczenia.</b> 11 klastrów uznaliśmy za niejednorodne. Są to głównie neurony "
+    "<br/><b>Ograniczenia.</b> 11 klastrów uznałem za niejednorodne. Są to głównie neurony "
     "czasowników o bardzo ogólnym znaczeniu (укључивати – obejmować, чинити – stanowić, давати – dawać, "
     "немати – nie mieć), które przyjmują dopełnienia z dowolnego pola. Rzeczowniki konkretne "
     "(zwierzęta, jedzenie, ubrania) rzadko występują w encyklopedycznym tekście jako dopełnienie "
