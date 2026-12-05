@@ -23,6 +23,15 @@ SEM_ARTICLES_FILE = os.path.join(DATA_DIR, "artykuly_semantyka.txt")
 SEM_PARSED_FILE = os.path.join(DATA_DIR, "korpus_sparsowany_semantyka.tsv.gz")
 
 
+def odmiana(n, jeden, kilka, wiele):
+    """Polska forma rzeczownika po liczebniku: 1 wyraz, 2-4 wyrazy, 5+ wyrazów (22 wyrazy, 12 wyrazów)."""
+    if n == 1:
+        return jeden
+    if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14):
+        return kilka
+    return wiele
+
+
 def results_dir(name):
     """Zwraca (i w razie potrzeby tworzy) folder na wyniki danego laboratorium, np. wyniki/lab02."""
     path = os.path.join(RESULTS_DIR, name)

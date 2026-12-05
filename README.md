@@ -24,7 +24,7 @@ Wszystkie analizy dotyczą języka serbskiego (cyrylica, 30 liter); teksty pocho
 | Generator zdań prostych SVO | `lab05_generator_svo.py` (gramatyka) + `leksykon_svo.py` (leksykon) |
 | Podmiot: fraza rzeczownikowa lub zaimek osobowy | mianownik; zaimki ја, ти, он, она, оно, ми, ви, они, оне, она |
 | Orzeczenie: czasowniki nieprzechodnie, przechodnie, zwrotne | 77 przechodnich, 24 nieprzechodnie, 19 zwrotnych (z *се*) |
-| Wszystkie czasy | prezent, perfekat, aorist, imperfekat, pluskvamperfekat, futur I, futur II |
+| Wszystkie czasy | prezent, perfekat, aorist, imperfekat, pluskvamperfekat, futur I, futur II (imperfekat i samodzielny prezent tylko od czasowników niedokonanych) |
 | Tryby: oznajmujący, pytający, przeczący, rozkazujący, przypuszczający | tryb oznajmujący / rozkazujący (imperativ, *нека* + prezent) / przypuszczający (potencijal I i II) × zdanie oznajmujące / pytające (*да ли*) × twierdzące / przeczące |
 | Strona czynna i bierna | bierna: *бити* + imiesłów bierny, wykonawca *од стране* + dopełniacz |
 | Dopełnienie: fraza rzeczownikowa lub zaimek osobowy | biernik (z biernikiem = dopełniaczem dla rzeczowników męskich żywotnych); zaimek w formie enklitycznej (*га, је, их…*) |
@@ -52,7 +52,7 @@ ograniczenia znaczeniowe (pies je mięso, ale książka nie je psa). Przykładow
 | 100 czasowników przechodnich | czasowniki z dopełnieniem rzeczownikowym w ≥ 20% wystąpień (bez posiłkowych i modalnych) |
 | Wektory 100 składowych = liczba fraz VO | analiza składniowa (stanza, relacja `obj`) – `wyniki/lab04/zbior_treningowy.csv`; przed uczeniem log(1+x) · IDF i normalizacja |
 | Sieć Kohonena z 50 neuronami | własna implementacja (numpy), siatka 5 × 10 |
-| Analiza klastrów: pola semantyczne, ich liczba, neurony martwe | 0 neuronów martwych; 35 klastrów jednorodnych → 33 pola semantyczne (np. trofea sportowe, substancje chemiczne, choroby i szkody, akty prawne, wojna i polityka, instytucje, prawa i status), 11 klastrów mieszanych (`wyniki/lab04/neurony.csv`, `mapa_kohonena.png`, rozdział 4 sprawozdania) |`wyniki/lab04/neurony.csv`, `mapa_kohonena.png`, rozdział 4 sprawozdania) |
+| Analiza klastrów: pola semantyczne, ich liczba, neurony martwe | 0 neuronów martwych; 35 klastrów jednorodnych → 33 pola semantyczne (np. trofea sportowe, substancje chemiczne, choroby i szkody, akty prawne, wojna i polityka, instytucje, prawa i status), 11 klastrów mieszanych (`wyniki/lab04/neurony.csv`, `mapa_kohonena.png`, rozdział 4 sprawozdania) |
 
 Korpus z punktu 1 (historia i geografia Serbii) daje za mało fraz VO na 1000 rzeczowników, dlatego
 `lab04_pobieranie.py` pobiera dodatkowo ok. 8 mln znaków z artykułów o różnej tematyce (jedzenie,

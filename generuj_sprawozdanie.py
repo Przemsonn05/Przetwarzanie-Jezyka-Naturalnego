@@ -35,9 +35,10 @@ from lab02_entropia_huffman import entropy, huffman_codes, letter_statistics
 from slownik import GLOSSARY
 from sprawdz_wyniki import run_checks
 from wspolne import (ARTICLES_FILE, CLEAN_FILE, PARSED_FILE, RAW_FILE, RESULTS_DIR, SEM_ARTICLES_FILE,
-                     SERBIAN_ALPHABET)
+                     SERBIAN_ALPHABET, odmiana)
 
 AUTHOR = "Przemysław Kondrat"
+REPO_URL = "https://github.com/Przemsonn05/Przetwarzanie-Jezyka-Naturalnego"
 OUTPUT = os.path.join("sprawozdanie", "sprawozdanie.pdf")
 FIG_DIR = os.path.join("sprawozdanie", "rysunki")
 R1, R2, R3, R4 = (os.path.join(RESULTS_DIR, f"lab0{i}") for i in range(1, 5))
@@ -326,8 +327,8 @@ def contents():
     p("Spis treści", "h1x")
     toc = TableOfContents()
     toc.levelStyles = [
-        ParagraphStyle("toc0", fontName="DejaVu-Bold", fontSize=10.5, leading=16, leftIndent=0),
-        ParagraphStyle("toc1", fontName="DejaVu", fontSize=9.5, leading=13, leftIndent=16),
+        ParagraphStyle("toc0", fontName="DejaVu-Bold", fontSize=10, leading=12.5, leftIndent=0),
+        ParagraphStyle("toc1", fontName="DejaVu", fontSize=9, leading=10.5, leftIndent=16),
     ]
     story.append(toc)
     story.append(PageBreak())
@@ -358,8 +359,8 @@ def introduction():
     p("Każde laboratorium to osobny skrypt w Pythonie. Wspólne ustawienia (alfabet, ścieżki "
       f"do plików) są w {mono('wspolne.py')}, a {mono('uruchom_wszystko.py')} uruchamia "
       f"wszystkie etapy po kolei. Skrypt {mono('sprawdz_wyniki.py')} niezależnie przelicza "
-      "wyniki i potwierdza ich poprawność (rozdział 6). Kod i wyniki są w repozytorium "
-      "GitHub; opis uruchomienia jest w pliku README.md.")
+      "wyniki i potwierdza ich poprawność (rozdział 6). Opis uruchomienia jest w pliku README.md.")
+    p(f"<b>Repozytorium (kod i wyniki):</b><br/><link href='{REPO_URL}' color='#1f4e79'>{REPO_URL}</link>")
     draw_pipeline(os.path.join(FIG_DIR, "schemat.png"))
     figure(os.path.join(FIG_DIR, "schemat.png"), 16.5, "Schemat działania programu – przepływ danych między skryptami.")
 
@@ -460,7 +461,7 @@ def lab1():
     add(Paragraph(re.sub(r"\s+", " ", re.sub(f"[^{SERBIAN_ALPHABET}]", " ", frag.lower())).strip(),
                            S["code"]))
     p("<b>Wniosek:</b> w korpusie zostały wyłącznie wyrazy złożone z liter serbskiego alfabetu. "
-      "Potwierdza to zarówno kontrola w lab01.py, jak i niezależne testy z rozdziału 5. "
+      "Potwierdza to zarówno kontrola w lab01.py, jak i niezależne testy z rozdziału 6. "
       "Korpus zapisano w dane/oczyszczony_serbski.txt, a tekst surowy w dane/surowy_serbski.txt "
       "(potrzebny w lab 4, bo do analizy składniowej niezbędne są granice zdań).")
 
@@ -608,7 +609,8 @@ def lab3():
         "„и” + „је” to już 8,8%, i tak dalej. Szukamy momentu, w którym suma przekroczy 90%. "
         "Liczba wyrazów do tego miejsca mówi, ile słów trzeba znać, żeby rozumieć 90% słów "
         "w tekście.")
-    p(f"Korpus zawiera {num(total)} wyrazów (tokenów) i {num(types)} różnych wyrazów (typów). "
+    p(f"Korpus zawiera {num(total)} {odmiana(total, 'wyraz', 'wyrazy', 'wyrazów')} (tokenów) i "
+      f"{num(types)} różnych wyrazów (typów). "
       f"<b>Do pokrycia 90% tekstu potrzeba {num(k90)} najczęstszych wyrazów</b>, czyli "
       f"{fmt(k90 / types * 100)}% słownika. Aż {num(hapax)} wyrazów ({fmt(hapax / types * 100, 1)}%) "
       "występuje tylko raz.")
@@ -619,7 +621,7 @@ def lab3():
                      f"{fmt(k / types * 100)}%"])
     table(data, [4 * cm, 5 * cm, 4 * cm], "Liczba najczęstszych wyrazów potrzebna do pokrycia danej części tekstu.")
     top = read_csv(os.path.join(R3, "wyrazy_pokrycie_90.csv"))[:20]
-    data = [["Ranga", "Wyraz", "Liczność", "Udział [%]", "Skum. [%]"] * 2]
+    data = [["Nr", "Wyraz", "Liczba", "Udział [%]", "Skum. [%]"] * 2]
     for i in range(10):
         a, b = top[i], top[i + 10]
         data.append([a["ranga"], gloss(a["wyraz"]), a["licznosc"], a["udzial_procent"].replace(".", ","),
@@ -641,7 +643,10 @@ def lab3():
     pred = c + slope * np.log10(ranks)
     r2 = 1 - np.sum((np.log10(freqs) - pred) ** 2) / np.sum((np.log10(freqs) - np.log10(freqs).mean()) ** 2)
     m = freqs >= 2
-    s2 = -np.polyfit(np.log10(ranks[m]), np.log10(freqs[m]), 1)[0]
+    slope2, c2 = np.polyfit(np.log10(ranks[m]), np.log10(freqs[m]), 1)
+    s2 = -slope2
+    lf2 = np.log10(freqs[m])
+    r2_2 = 1 - np.sum((lf2 - (c2 + slope2 * np.log10(ranks[m]))) ** 2) / np.sum((lf2 - lf2.mean()) ** 2)
     s = -slope
     box("W prostych słowach",
         "George Zipf zauważył, że w każdym dużym tekście drugi najczęstszy wyraz występuje mniej "
@@ -653,7 +658,7 @@ def lab3():
       f"{mono('numpy.polyfit')}) na punktach (log r, log f).")
     table([["Dopasowanie", "Wykładnik s", "C", "R²"],
            [f"wszystkie wyrazy ({num(types)})", f"<b>{fmt(s, 4)}</b>", fmt(10 ** c, 1), fmt(r2, 4)],
-           [f"bez hapaksów, f ≥ 2 ({num(int(m.sum()))})", fmt(s2, 4), "", ""]],
+           [f"bez hapaksów, f ≥ 2 ({num(int(m.sum()))})", fmt(s2, 4), fmt(10 ** c2, 1), fmt(r2_2, 4)]],
           [6 * cm, 3 * cm, 3 * cm, 2.5 * cm], "Parametry prawa Zipfa dla korpusu (R² – jakość dopasowania, 1 = idealne).")
     data = [["Ranga r", "Wyraz", "f(r)", "r · f(r)", "f z prawa Zipfa (f₁ / r)"]]
     for rk in (1, 2, 3, 5, 10, 20, 50, 100, 200, 500, 1000):
@@ -768,7 +773,8 @@ def lab4():
       "ok. 900 rzeczowników będących dopełnieniem 100 czasowników przechodnich, w dodatku większość "
       "z jednym wystąpieniem – za mało na 1000 wektorów i zbyt jednorodnie tematycznie, żeby powstały "
       f"różne pola znaczeniowe. Dlatego skrypt {mono('lab04_pobieranie.py')} pobrał z serbskiej "
-      f"Wikipedii dodatkowe {num(len(sem_articles))} artykułów (ok. 8 mln znaków) z różnych dziedzin: "
+      f"Wikipedii dodatkowe {num(len(sem_articles))} "
+      f"{odmiana(len(sem_articles), 'artykuł', 'artykuły', 'artykułów')} (ok. 8 mln znaków) z różnych dziedzin: "
       "jedzenie i napoje, zwierzęta, rośliny, ubrania, budynki, transport, muzyka i sztuka, medycyna, "
       "sport, nauka i technika, gospodarka i polityka, wojsko, przyroda, rodzina. Do analizy użyto "
       "obu korpusów razem.")
@@ -793,7 +799,8 @@ def lab4():
         "przepisuje wynik z powrotem na cyrylicę i zapisuje go do plików .tsv.gz w folderze dane/.",
     ])
     p(f"Wynik: {num(summ['zdania'])} zdań, {num(summ['tokeny'])} tokenów i "
-      f"<b>{num(summ['frazy_vo'])} fraz VO</b> (czasownik → dopełnienie rzeczownikowe). Przykład: "
+      f"<b>{num(summ['frazy_vo'])} {odmiana(summ['frazy_vo'], 'fraza', 'frazy', 'fraz')} VO</b> "
+      "(czasownik → dopełnienie rzeczownikowe). Przykład: "
       "w zdaniu „Кнез Лазар је подигао цркву и водио војску” parser znajduje frazy "
       "VO(подићи, црква) i VO(водити, војска). Dzięki lematyzacji formy цркву, цркве, црквом "
       "liczą się jako jeden rzeczownik црква. Liczone są też dopełnienia współrzędne: "
@@ -987,7 +994,7 @@ def lab5():
         for n in lx.NOUNS[i:i + 3]:
             row += [g.cyr(n["lemma"]), n["gloss"], n["gender"] + ("*" if n["animate"] else ""), n["classes"]]
         rows.append(row + [""] * (12 - len(row)))
-    table(rows, [1.9 * cm, 2.3 * cm, 0.8 * cm, 0.8 * cm] * 3,
+    table(rows, [1.9 * cm, 2.2 * cm, 1.0 * cm, 0.7 * cm] * 3,
           "Rzeczowniki (* – żywotne; klasy: H ludzie, A zwierzęta, F jedzenie, D napoje, O przedmioty, "
           "C ubrania, V pojazdy, B budynki/miejsca, T teksty/dzieła, M utwory muzyczne, I instrumenty, "
           "P rośliny, N pieniądze, K części ciała).", font_size=6.2)
@@ -1061,9 +1068,11 @@ def lab5():
       "пишу → пиши). Formy nieregularne (np. јести → једох, јео; доћи → дођох, дошао; пећи → пеци) "
       "są zapisane w leksykonie. Imiesłowy zgadzają się z podmiotem w rodzaju i liczbie: читао "
       "(on), читала (ona), читало (ono), читали (oni), читале (one), читала (ona – l. mn. nijaka). "
-      "Kombinacje niemożliwe w serbskim są odrzucane: imperfekt czasowników dokonanych, strona "
-      "bierna czasowników nieprzechodnich i zwrotnych, pytanie w trybie rozkazującym, futur II "
-      "w zdaniu pytającym.")
+      "Kombinacje niemożliwe w serbskim są odrzucane: imperfekt czasowników dokonanych, prezent "
+      "czasowników dokonanych w samodzielnym zdaniu (tak jak polskie „przeczytam”, serbskie "
+      "„прочитам” nie oznacza teraźniejszości – występuje tylko po нека, ако, да, np. „Нека "
+      "прочитам књигу!”), strona bierna czasowników nieprzechodnich i zwrotnych, pytanie w trybie "
+      "rozkazującym, futur II w zdaniu pytającym.")
 
     p("5.4. Szyk zdania i enklityki", "h2")
     p("Podstawowy szyk to SVO, ale serbskie enklityki (słowa bez akcentu) muszą stać na "
@@ -1095,8 +1104,10 @@ def lab5():
     for voice, mood, tense, st, pol, text in g.all_forms(s, v, o):
         rows.append([voice, mood, tense, st, pol, g.cyr(text)])
     table(rows, [1.3 * cm, 2.1 * cm, 2.7 * cm, 1.8 * cm, 1.6 * cm, 7.3 * cm],
-          f"Wszystkie {len(rows) - 1} formy dla jednej trójki: ја + прочитати + (мој + нови + књига) "
-          "(strona bierna: „Moja nowa książka została przeczytana”).", font_size=6.4)
+          f"Wszystkie {len(rows) - 1} {odmiana(len(rows) - 1, 'forma', 'formy', 'form')} dla jednej "
+          "trójki: ја + прочитати + (мој + нови + књига) (strona bierna: „Moja nowa książka została "
+          "przeczytana”). Czasownik dokonany nie tworzy imperfektu ani samodzielnego prezentu; "
+          "czasownik niedokonany (читати) daje wszystkie formy.", font_size=6.4)
     combos = read_csv(os.path.join(RESULTS_DIR, "lab05", "losowe_zdania.csv"))
     rows = [["Lp", "Zdanie", "Cechy"]]
     for r in combos[:40]:
@@ -1144,12 +1155,15 @@ def conclusion():
     words = open(CLEAN_FILE, encoding="utf-8").read().split()
     import leksykon_svo as lx
     core = read_csv(os.path.join(R3, "rdzen_100.csv"))
+    import lab05_generator_svo as g
+    max_forms = max(len(g.all_forms(g.Pronoun("3", "sg", "m"), v, g.Pronoun("3", "sg", "f") if v.transitive else None))
+                    for v in (g.Verb(x) for x in lx.VERBS))
 
     p("Realizacja wymagań", "h2")
     rows = [["Wymaganie", "Jak zrealizowano", "Wynik", "Rozdz."],
             ["<b>1. Analiza statystyczna</b>", "", "", ""],
             ["Korpus min. 100 000 wyrazów", "Wikipedia, zostawienie tylko 30 liter cyrylicy",
-             f"{num(len(words))} wyrazów", "1"],
+             f"{num(len(words))} {odmiana(len(words), 'wyraz', 'wyrazy', 'wyrazów')}", "1"],
             ["Prawo Zipfa", "regresja w skali log-log", f"s = {fmt(s, 3)}", "3.2"],
             ["Wyrazy potrzebne do rozumienia 90% tekstu", "sortowanie i sumowanie udziałów",
              f"{num(k90)} wyrazów (lista CSV)", "3.1"],
@@ -1165,7 +1179,7 @@ def conclusion():
              f"{sum(v['typ'] == 'intr' for v in lx.VERBS)} / {sum(v['typ'] == 'refl' for v in lx.VERBS)}", "5.1"],
             ["Wszystkie czasy, tryby (oznajmujący, pytający, przeczący, rozkazujący, przypuszczający), strony",
              "7 czasów + 2 potencjały + imperatyw; pytanie, przeczenie; strona czynna i bierna",
-             "do 60 form na trójkę SVO", "5.3"],
+             f"do {max_forms} {odmiana(max_forms, 'formy', 'form', 'form')} na trójkę SVO", "5.3"],
             ["Min. 100 rzeczowników, 100 czasowników, 100 przymiotników", "leksykon_svo.py",
              f"{len(lx.NOUNS)} / {len(lx.VERBS)} / {len(lx.ADJECTIVES)}", "5.1"],
             ["Fraza rzecz.: [rodzajnik/zaimek] [przymiotnik] rzeczownik",
@@ -1234,7 +1248,7 @@ KOHONEN_INTERPRETATION = (
     "<br/>• <b>trofea i zawody sportowe</b> (освојити – zdobyć): титула, медаља, првенство, турнир, лига, "
     "куп, бод, поен;"
     "<br/>• <b>substancje i składniki chemiczne</b> (садржати – zawierać): киселина, бакар, кисеоник, "
-    "протеин, шећер, маст, литијум;"
+    "шећер, маст, литијум;"
     "<br/>• <b>skutki negatywne</b> – dwa sąsiednie neurony (изазвати, узроковати – wywołać, "
     "spowodować): болест, смрт, бол, повреда, оштећење, депресија, загађење;"
     "<br/>• <b>decyzje i akty prawne</b> (донети, усвојити – podjąć, uchwalić): одлука, закон, "
@@ -1255,7 +1269,13 @@ KOHONEN_INTERPRETATION = (
     "(zwierzęta, jedzenie, ubrania) rzadko występują w encyklopedycznym tekście jako dopełnienie "
     "i mają tylko kilka fraz VO, dlatego nie utworzyły osobnych klastrów, tylko trafiły do klastrów "
     "mieszanych. Sieć grupuje więc rzeczowniki według <i>zachowania składniowego</i>: tam, gdzie "
-    "czasownik jest wybiórczy, daje to jednorodne pole znaczeniowe; tam, gdzie jest ogólny – mieszankę."
+    "czasownik jest wybiórczy, daje to jednorodne pole znaczeniowe; tam, gdzie jest ogólny – mieszankę. "
+    "Część rzeczowników zawiera też błędy automatycznej analizy składniowej: lematyzator nie zawsze "
+    "sprowadza wyraz do formy podstawowej (успех, успеха i ijekawskie успјех liczą się osobno; "
+    "протеина zamiast протеин, органа obok орган), a czasem błędnie oznacza część mowy (бојати, ван "
+    "uznane za rzeczowniki). Część takich wariantów trafia do tego samego neuronu (успех, успеха, "
+    "успјех – #14; победа, побједа – #13), ale część do różnych (утицај – #8 i утицаја – #15, "
+    "део – #22 i дио – #48), co rozmywa niektóre klastry i zawyża liczbę różnych rzeczowników."
 )
 KOHONEN_CONCLUSION = (
     "sieć Kohonena z 50 neuronami, ucząc się bez nauczyciela na wektorach fraz VO 1000 rzeczowników, "

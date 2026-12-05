@@ -12,11 +12,7 @@ Zaimki osobowe: ja, mi, on, ona, one, oni, ono, ti, vi
 PEŁNA ODMIANA - PRZYKŁADY
 ==========================================================================================
 
---- czasownik przechodni dokonany, podmiot - zaimek, dopełnienie - fraza z zaimkiem dzierżawczym: zaimek(ja, 1. os. sg, rodz. m) + pročitati + FR(moj + novi + knjiga, sg)  (60 form)
-  czynna  oznajmujący      prezent           oznajmujące  twierdzące  Ја прочитам своју нову књигу.   (Ja pročitam svoju novu knjigu.)
-  czynna  oznajmujący      prezent           oznajmujące  przeczące   Ја не прочитам своју нову књигу.   (Ja ne pročitam svoju novu knjigu.)
-  czynna  oznajmujący      prezent           pytające     twierdzące  Да ли ја прочитам своју нову књигу?   (Da li ja pročitam svoju novu knjigu?)
-  czynna  oznajmujący      prezent           pytające     przeczące   Да ли ја не прочитам своју нову књигу?   (Da li ja ne pročitam svoju novu knjigu?)
+--- czasownik przechodni dokonany, podmiot - zaimek, dopełnienie - fraza z zaimkiem dzierżawczym: zaimek(ja, 1. os. sg, rodz. m) + pročitati + FR(moj + novi + knjiga, sg)  (56 form)
   czynna  oznajmujący      perfekat          oznajmujące  twierdzące  Ја сам прочитао своју нову књигу.   (Ja sam pročitao svoju novu knjigu.)
   czynna  oznajmujący      perfekat          oznajmujące  przeczące   Ја нисам прочитао своју нову књигу.   (Ja nisam pročitao svoju novu knjigu.)
   czynna  oznajmujący      perfekat          pytające     twierdzące  Да ли сам ја прочитао своју нову књигу?   (Da li sam ja pročitao svoju novu knjigu?)
@@ -231,597 +227,597 @@ LOSOWE ZDANIA (200, ziarno 2024)
   4. Краљеви нису каснили.
      Kraljevi nisu kasnili.
      [czynna, oznajmujący, perfekat, oznajmujące, przeczące]
-  5. Њен лепи рибар не нападне једног госта.
-     Njen lepi ribar ne napadne jednog gosta.
-     [czynna, oznajmujący, prezent, oznajmujące, przeczące]
-  6. Да ли је један мали цвет био показан?
+  5. Да ли је један мали цвет био показан?
      Da li je jedan mali cvet bio pokazan?
      [bierna, oznajmujący, perfekat, pytające, twierdzące]
-  7. Ако они буду продати…
+  6. Ако они буду продати…
      Ako oni budu prodati…
      [bierna, oznajmujący, futur II, oznajmujące, twierdzące]
-  8. Мокра мајка их позајми.
-     Mokra majka ih pozajmi.
-     [czynna, oznajmujący, prezent, oznajmujące, twierdzące]
-  9. Да ли је шешир био бачен од стране моје веселе жене?
+  7. Да ли је шешир био бачен од стране моје веселе жене?
      Da li je šešir bio bačen od strane moje vesele žene?
      [bierna, oznajmujący, perfekat, pytające, twierdzące]
- 10. Он не би био прао један јефтини нож.
+  8. Он не би био прао један јефтини нож.
      On ne bi bio prao jedan jeftini nož.
      [czynna, przypuszczający, potencijal II, oznajmujące, przeczące]
- 11. Сваки уморни гост није радио.
+  9. Сваки уморни гост није радио.
      Svaki umorni gost nije radio.
      [czynna, oznajmujący, perfekat, oznajmujące, przeczące]
- 12. Да ли оне учитељице прочиташе његов филм?
+ 10. Да ли оне учитељице прочиташе његов филм?
      Da li one učiteljice pročitaše njegov film?
      [czynna, oznajmujący, aorist, pytające, twierdzące]
- 13. Ја нисам био љубио њиховог ниског радника.
+ 11. Ја нисам био љубио њиховог ниског радника.
      Ja nisam bio ljubio njihovog niskog radnika.
      [czynna, oznajmujący, pluskvamperfekat, oznajmujące, przeczące]
- 14. Њен тихи новинар се није умио.
+ 12. Њен тихи новинар се није умио.
      Njen tihi novinar se nije umio.
      [czynna, oznajmujący, perfekat, oznajmujące, przeczące]
- 15. Нека ваша здрава јаја буду кувана!
+ 13. Нека ваша здрава јаја буду кувана!
      Neka vaša zdrava jaja budu kuvana!
      [bierna, rozkazujący, imperativ, oznajmujące, twierdzące]
- 16. Да ли ће наш опасни војник уништити торбу?
+ 14. Да ли ће наш опасни војник уништити торбу?
      Da li će naš opasni vojnik uništiti torbu?
      [czynna, oznajmujący, futur I, pytające, twierdzące]
- 17. Његови краљеви би били чували песме.
+ 15. Његови краљеви би били чували песме.
      Njegovi kraljevi bi bili čuvali pesme.
      [czynna, przypuszczający, potencijal II, oznajmujące, twierdzące]
- 18. Свако јефтино поврће је било скувано.
+ 16. Свако јефтино поврће је било скувано.
      Svako jeftino povrće je bilo skuvano.
      [bierna, oznajmujący, perfekat, oznajmujące, twierdzące]
- 19. Да ли је оно ухватило оног младог радника?
+ 17. Да ли је оно ухватило оног младог радника?
      Da li je ono uhvatilo onog mladog radnika?
      [czynna, oznajmujący, perfekat, pytające, twierdzące]
- 20. Они не стоје.
+ 18. Они не стоје.
      Oni ne stoje.
      [czynna, oznajmujący, prezent, oznajmujące, przeczące]
- 21. Један ловац ће учити оне вести.
+ 19. Један ловац ће учити оне вести.
      Jedan lovac će učiti one vesti.
      [czynna, oznajmujący, futur I, oznajmujące, twierdzące]
- 22. Ја не знах танке војнике.
+ 20. Ја не знах танке војнике.
      Ja ne znah tanke vojnike.
      [czynna, oznajmujący, imperfekat, oznajmujące, przeczące]
- 23. Ми покажимо чудног суседа!
+ 21. Ми покажимо чудног суседа!
      Mi pokažimo čudnog suseda!
      [czynna, rozkazujący, imperativ, oznajmujące, twierdzące]
- 24. Да ли би они храбри дечаци били пекли твој зелени колач?
+ 22. Да ли би они храбри дечаци били пекли твој зелени колач?
      Da li bi oni hrabri dečaci bili pekli tvoj zeleni kolač?
      [czynna, przypuszczający, potencijal II, pytające, twierdzące]
- 25. Ти ме победи!
+ 23. Ти ме победи!
      Ti me pobedi!
      [czynna, rozkazujący, imperativ, oznajmujące, twierdzące]
- 26. Пријатељ би био зарадио новац.
+ 24. Пријатељ би био зарадио новац.
      Prijatelj bi bio zaradio novac.
      [czynna, przypuszczający, potencijal II, oznajmujące, twierdzące]
- 27. Да ли ће нека птица скочити?
+ 25. Да ли ће нека птица скочити?
      Da li će neka ptica skočiti?
      [czynna, oznajmujący, futur I, pytające, twierdzące]
- 28. Да ли се ја нећу играти?
+ 26. Да ли се ја нећу играти?
      Da li se ja neću igrati?
      [czynna, oznajmujący, futur I, pytające, przeczące]
- 29. Љути орао није био ловљен.
+ 27. Љути орао није био ловљен.
      Ljuti orao nije bio lovljen.
      [bierna, oznajmujący, perfekat, oznajmujące, przeczące]
- 30. Сваки велики сељак научи обични закон.
+ 28. Сваки велики сељак научи обични закон.
      Svaki veliki seljak nauči obični zakon.
      [czynna, oznajmujący, aorist, oznajmujące, twierdzące]
- 31. Да ли се оне не би биле свађале?
+ 29. Да ли се оне не би биле свађале?
      Da li se one ne bi bile svađale?
      [czynna, przypuszczający, potencijal II, pytające, przeczące]
- 32. Нека је она не продају!
+ 30. Нека је она не продају!
      Neka je ona ne prodaju!
      [czynna, rozkazujący, imperativ, oznajmujące, przeczące]
- 33. Да ли сваки важни лекар сними жедног коња?
-     Da li svaki važni lekar snimi žednog konja?
-     [czynna, oznajmujący, prezent, pytające, twierdzące]
- 34. Гласни кувар се био одморио.
+ 31. Гласни кувар се био одморио.
      Glasni kuvar se bio odmorio.
      [czynna, oznajmujący, pluskvamperfekat, oznajmujące, twierdzące]
- 35. Ти обуче ципелу.
+ 32. Ти обуче ципелу.
      Ti obuče cipelu.
      [czynna, oznajmujący, aorist, oznajmujące, twierdzące]
- 36. Оне пошаљу твој папир.
-     One pošalju tvoj papir.
-     [czynna, oznajmujący, prezent, oznajmujące, twierdzące]
- 37. Њен велики пас паде.
+ 33. Њен велики пас паде.
      Njen veliki pas pade.
      [czynna, oznajmujący, aorist, oznajmujące, twierdzące]
- 38. Ти ниси видела велики зуб.
+ 34. Ти ниси видела велики зуб.
      Ti nisi videla veliki zub.
      [czynna, oznajmujący, perfekat, oznajmujące, przeczące]
- 39. Да ли она нису умрла?
+ 35. Да ли она нису умрла?
      Da li ona nisu umrla?
      [czynna, oznajmujący, perfekat, pytające, przeczące]
- 40. Њен здрави пас би га слушао.
+ 36. Њен здрави пас би га слушао.
      Njen zdravi pas bi ga slušao.
      [czynna, przypuszczający, potencijal I, oznajmujące, twierdzące]
- 41. Нека сваки лоши аутомобил иде!
+ 37. Нека сваки лоши аутомобил иде!
      Neka svaki loši automobil ide!
      [czynna, rozkazujący, imperativ, oznajmujące, twierdzące]
- 42. Песма је била свирана.
+ 38. Песма је била свирана.
      Pesma je bila svirana.
      [bierna, oznajmujący, perfekat, oznajmujące, twierdzące]
- 43. Да ли они пецијаху домаће воће?
+ 39. Да ли они пецијаху домаће воће?
      Da li oni pecijahu domaće voće?
      [czynna, oznajmujący, imperfekat, pytające, twierdzące]
- 44. Да ли је велики војник прочитао њене округле слике?
+ 40. Да ли је велики војник прочитао њене округле слике?
      Da li je veliki vojnik pročitao njene okrugle slike?
      [czynna, oznajmujący, perfekat, pytające, twierdzące]
- 45. Медведи би скочили.
+ 41. Медведи би скочили.
      Medvedi bi skočili.
      [czynna, przypuszczający, potencijal I, oznajmujące, twierdzące]
- 46. Жена није живела.
+ 42. Жена није живела.
      Žena nije živela.
      [czynna, oznajmujący, perfekat, oznajmujące, przeczące]
- 47. Ми нисмо били платили древну реч.
+ 43. Ми нисмо били платили древну реч.
      Mi nismo bili platili drevnu reč.
      [czynna, oznajmujący, pluskvamperfekat, oznajmujące, przeczące]
- 48. Та велика сестра не спава.
+ 44. Та велика сестра не спава.
      Ta velika sestra ne spava.
      [czynna, oznajmujący, prezent, oznajmujące, przeczące]
- 49. Орао ће чекати здравог учитеља.
+ 45. Орао ће чекати здравог учитеља.
      Orao će čekati zdravog učitelja.
      [czynna, oznajmujący, futur I, oznajmujące, twierdzące]
- 50. Глупи краљеви певаху локалну песму.
+ 46. Глупи краљеви певаху локалну песму.
      Glupi kraljevi pevahu lokalnu pesmu.
      [czynna, oznajmujący, imperfekat, oznajmujące, twierdzące]
- 51. Ако она не буде спавала…
+ 47. Ако она не буде спавала…
      Ako ona ne bude spavala…
      [czynna, oznajmujący, futur II, oznajmujące, przeczące]
- 52. Да ли се радници нису вратили?
+ 48. Да ли се радници нису вратили?
      Da li se radnici nisu vratili?
      [czynna, oznajmujący, perfekat, pytające, przeczące]
- 53. Њени полицајци не би били побеђени од стране овог ниског оца.
+ 49. Њени полицајци не би били побеђени од стране овог ниског оца.
      Njeni policajci ne bi bili pobeđeni od strane ovog niskog oca.
      [bierna, przypuszczający, potencijal I, oznajmujące, przeczące]
- 54. Њена страна мајка се облачаше.
+ 50. Њена страна мајка се облачаше.
      Njena strana majka se oblačaše.
      [czynna, oznajmujący, imperfekat, oznajmujące, twierdzące]
- 55. Ти људи скину једну хаљину.
-     Ti ljudi skinu jednu haljinu.
-     [czynna, oznajmujący, prezent, oznajmujące, twierdzące]
- 56. Да ли је округли сир купљен од стране посебног краља?
+ 51. Да ли је округли сир купљен од стране посебног краља?
      Da li je okrugli sir kupljen od strane posebnog kralja?
      [bierna, oznajmujący, prezent, pytające, twierdzące]
- 57. Она не цветаху.
+ 52. Она не цветаху.
      Ona ne cvetahu.
      [czynna, oznajmujący, imperfekat, oznajmujące, przeczące]
- 58. Да ли његови певачи воле неко меко поврће?
+ 53. Да ли његови певачи воле неко меко поврће?
      Da li njegovi pevači vole neko meko povrće?
      [czynna, oznajmujący, prezent, pytające, twierdzące]
- 59. Ја сам била обукла ваш капут.
+ 54. Ја сам била обукла ваш капут.
      Ja sam bila obukla vaš kaput.
      [czynna, oznajmujący, pluskvamperfekat, oznajmujące, twierdzące]
- 60. Један лоши радник се облачио.
+ 55. Један лоши радник се облачио.
      Jedan loši radnik se oblačio.
      [czynna, oznajmujący, perfekat, oznajmujące, twierdzące]
- 61. Нека она не умре!
+ 56. Нека она не умре!
      Neka ona ne umre!
      [czynna, rozkazujący, imperativ, oznajmujące, przeczące]
- 62. Она су била научила ову занимљиву књигу.
+ 57. Она су била научила ову занимљиву књигу.
      Ona su bila naučila ovu zanimljivu knjigu.
      [czynna, oznajmujący, pluskvamperfekat, oznajmujące, twierdzące]
- 63. Неке плаве оловке неће бити дате од стране ниских суседа.
+ 58. Неке плаве оловке неће бити дате од стране ниских суседа.
      Neke plave olovke neće biti date od strane niskih suseda.
      [bierna, oznajmujący, futur I, oznajmujące, przeczące]
- 64. Ако уморни учитељи буду бацили његов уски капут…
+ 59. Ако уморни учитељи буду бацили његов уски капут…
      Ako umorni učitelji budu bacili njegov uski kaput…
      [czynna, oznajmujący, futur II, oznajmujące, twierdzące]
- 65. Писци су је били запалили.
+ 60. Писци су је били запалили.
      Pisci su je bili zapalili.
      [czynna, oznajmujący, pluskvamperfekat, oznajmujące, twierdzące]
- 66. Брод неће бити чекан.
+ 61. Брод неће бити чекан.
      Brod neće biti čekan.
      [bierna, oznajmujący, futur I, oznajmujące, przeczące]
- 67. Наш добри дечак не убије оног тужног човека.
-     Naš dobri dečak ne ubije onog tužnog čoveka.
-     [czynna, oznajmujący, prezent, oznajmujące, przeczące]
- 68. Он би био летео.
+ 62. Он би био летео.
      On bi bio leteo.
      [czynna, przypuszczający, potencijal II, oznajmujące, twierdzące]
- 69. Ми не пошаљемо ону савремену вест.
-     Mi ne pošaljemo onu savremenu vest.
-     [czynna, oznajmujący, prezent, oznajmujące, przeczące]
- 70. Занимљиви учитељ гледаше сјајног учитеља.
+ 63. Занимљиви учитељ гледаше сјајног учитеља.
      Zanimljivi učitelj gledaše sjajnog učitelja.
      [czynna, oznajmujący, imperfekat, oznajmujące, twierdzące]
- 71. Твоја лоша крава лајаше.
+ 64. Твоја лоша крава лајаше.
      Tvoja loša krava lajaše.
      [czynna, oznajmujący, imperfekat, oznajmujące, twierdzące]
- 72. Свака весела сестра је не гради.
+ 65. Свака весела сестра је не гради.
      Svaka vesela sestra je ne gradi.
      [czynna, oznajmujący, aorist, oznajmujące, przeczące]
- 73. Нека она забораве мој ружни брод!
+ 66. Нека она забораве мој ружни брод!
      Neka ona zaborave moj ružni brod!
      [czynna, rozkazujący, imperativ, oznajmujące, twierdzące]
- 74. Она кува њено месо.
+ 67. Она кува њено месо.
      Ona kuva njeno meso.
      [czynna, oznajmujący, aorist, oznajmujące, twierdzące]
- 75. Ви саградисте њено црвено позориште.
+ 68. Ви саградисте њено црвено позориште.
      Vi sagradiste njeno crveno pozorište.
      [czynna, oznajmujący, aorist, oznajmujące, twierdzące]
- 76. Његови ловци неће купити кости.
+ 69. Његови ловци неће купити кости.
      Njegovi lovci neće kupiti kosti.
      [czynna, oznajmujący, futur I, oznajmujące, przeczące]
- 77. Да ли би ови танки дечаци били цртали оне раднике?
+ 70. Да ли би ови танки дечаци били цртали оне раднике?
      Da li bi ovi tanki dečaci bili crtali one radnike?
      [czynna, przypuszczający, potencijal II, pytające, twierdzące]
- 78. Нека ја нађем чисте зграде!
+ 71. Нека ја нађем чисте зграде!
      Neka ja nađem čiste zgrade!
      [czynna, rozkazujący, imperativ, oznajmujące, twierdzące]
- 79. Њихов возач је био зарадио онај новац.
+ 72. Њихов возач је био зарадио онај новац.
      Njihov vozač je bio zaradio onaj novac.
      [czynna, oznajmujący, pluskvamperfekat, oznajmujące, twierdzące]
- 80. Један жедни лекар ће пећи оно зелено воће.
+ 73. Један жедни лекар ће пећи оно зелено воће.
      Jedan žedni lekar će peći ono zeleno voće.
      [czynna, oznajmujący, futur I, oznajmujące, twierdzące]
- 81. Ако њен чудни возач не буде знао вест…
+ 74. Ако њен чудни возач не буде знао вест…
      Ako njen čudni vozač ne bude znao vest…
      [czynna, oznajmujący, futur II, oznajmujące, przeczące]
- 82. Он се купао.
+ 75. Он се купао.
      On se kupao.
      [czynna, oznajmujący, perfekat, oznajmujące, twierdzące]
- 83. Студент ће снимити овог жутог зеца.
+ 76. Студент ће снимити овог жутог зеца.
      Student će snimiti ovog žutog zeca.
      [czynna, oznajmujący, futur I, oznajmujące, twierdzące]
- 84. Ви га не убисте.
+ 77. Ви га не убисте.
      Vi ga ne ubiste.
      [czynna, oznajmujący, aorist, oznajmujące, przeczące]
- 85. Да ли би пријатељ био поправио сваку хладну школу?
+ 78. Да ли би пријатељ био поправио сваку хладну школу?
      Da li bi prijatelj bio popravio svaku hladnu školu?
      [czynna, przypuszczający, potencijal II, pytające, twierdzące]
- 86. Један здрави писац неће куповати округло поврће.
+ 79. Један здрави писац неће куповати округло поврће.
      Jedan zdravi pisac neće kupovati okruglo povrće.
      [czynna, oznajmujący, futur I, oznajmujące, przeczące]
- 87. Ови кувари га напишу.
-     Ovi kuvari ga napišu.
-     [czynna, oznajmujący, prezent, oznajmujące, twierdzące]
- 88. Твоји чудни коњи нису били пали.
+ 80. Твоји чудни коњи нису били пали.
      Tvoji čudni konji nisu bili pali.
      [czynna, oznajmujący, pluskvamperfekat, oznajmujące, przeczące]
- 89. Ваш лоши рибар чита једну озбиљну слику.
+ 81. Ваш лоши рибар чита једну озбиљну слику.
      Vaš loši ribar čita jednu ozbiljnu sliku.
      [czynna, oznajmujący, prezent, oznajmujące, twierdzące]
- 90. Гости неће хранити паметног кувара.
+ 82. Гости неће хранити паметног кувара.
      Gosti neće hraniti pametnog kuvara.
      [czynna, oznajmujący, futur I, oznajmujące, przeczące]
- 91. Та тиха девојка би се смејала.
+ 83. Та тиха девојка би се смејала.
      Ta tiha devojka bi se smejala.
      [czynna, przypuszczający, potencijal I, oznajmujące, twierdzące]
- 92. Онај плави вук неће пливати.
+ 84. Онај плави вук неће пливати.
      Onaj plavi vuk neće plivati.
      [czynna, oznajmujący, futur I, oznajmujące, przeczące]
- 93. Да ли ће их прљави пријатељи сломити?
+ 85. Да ли ће их прљави пријатељи сломити?
      Da li će ih prljavi prijatelji slomiti?
      [czynna, oznajmujący, futur I, pytające, twierdzące]
- 94. Људи раде.
+ 86. Људи раде.
      Ljudi rade.
      [czynna, oznajmujący, prezent, oznajmujące, twierdzące]
- 95. Мирна девојка не би била добила овај црни цвет.
+ 87. Мирна девојка не би била добила овај црни цвет.
      Mirna devojka ne bi bila dobila ovaj crni cvet.
      [czynna, przypuszczający, potencijal II, oznajmujące, przeczące]
- 96. Твоји црни зечеви ће лајати.
+ 88. Твоји црни зечеви ће лајати.
      Tvoji crni zečevi će lajati.
      [czynna, oznajmujący, futur I, oznajmujące, twierdzące]
- 97. Лепи сељак би се свађао.
+ 89. Лепи сељак би се свађао.
      Lepi seljak bi se svađao.
      [czynna, przypuszczający, potencijal I, oznajmujące, twierdzące]
- 98. Оне покажу човека.
-     One pokažu čoveka.
-     [czynna, oznajmujący, prezent, oznajmujące, twierdzące]
- 99. Једна лоша мајка га сече.
+ 90. Једна лоша мајка га сече.
      Jedna loša majka ga seče.
      [czynna, oznajmujący, prezent, oznajmujące, twierdzące]
-100. Да ли би птица пила ову воду?
+ 91. Да ли би птица пила ову воду?
      Da li bi ptica pila ovu vodu?
      [czynna, przypuszczający, potencijal I, pytające, twierdzące]
-101. Ако моји млади новинари не буду плакали…
+ 92. Ако моји млади новинари не буду плакали…
      Ako moji mladi novinari ne budu plakali…
      [czynna, oznajmujący, futur II, oznajmujące, przeczące]
-102. Ако њен стари писац буде снимио њиховог ловца…
+ 93. Ако њен стари писац буде снимио њиховог ловца…
      Ako njen stari pisac bude snimio njihovog lovca…
      [czynna, oznajmujący, futur II, oznajmujące, twierdzące]
-103. Вук не би ходао.
+ 94. Вук не би ходао.
      Vuk ne bi hodao.
      [czynna, przypuszczający, potencijal I, oznajmujące, przeczące]
-104. Ако прљави кувар буде пливао…
+ 95. Ако прљави кувар буде пливао…
      Ako prljavi kuvar bude plivao…
      [czynna, oznajmujący, futur II, oznajmujące, twierdzące]
-105. Нека се ја не играм!
+ 96. Нека се ја не играм!
      Neka se ja ne igram!
      [czynna, rozkazujący, imperativ, oznajmujące, przeczące]
-106. Танки учитељи не би потписали ту савремену вест.
+ 97. Танки учитељи не би потписали ту савремену вест.
      Tanki učitelji ne bi potpisali tu savremenu vest.
      [czynna, przypuszczający, potencijal I, oznajmujące, przeczące]
-107. Нека ја седим!
+ 98. Нека ја седим!
      Neka ja sedim!
      [czynna, rozkazujący, imperativ, oznajmujące, twierdzące]
-108. Да ли је непознати студент био примљен од стране ових храбрих полицајаца?
+ 99. Да ли је непознати студент био примљен од стране ових храбрих полицајаца?
      Da li je nepoznati student bio primljen od strane ovih hrabrih policajaca?
      [bierna, oznajmujący, perfekat, pytające, twierdzące]
-109. Да ли се ми нисмо биле заљубиле?
+100. Да ли се ми нисмо биле заљубиле?
      Da li se mi nismo bile zaljubile?
      [czynna, oznajmujący, pluskvamperfekat, pytające, przeczące]
-110. Ви ћете се заљубити.
+101. Ви ћете се заљубити.
      Vi ćete se zaljubiti.
      [czynna, oznajmujący, futur I, oznajmujące, twierdzące]
-111. Она није била посетила очеве.
+102. Она није била посетила очеве.
      Ona nije bila posetila očeve.
      [czynna, oznajmujący, pluskvamperfekat, oznajmujące, przeczące]
-112. Ви сте је секли.
+103. Ви сте је секли.
      Vi ste je sekli.
      [czynna, oznajmujący, perfekat, oznajmujące, twierdzące]
-113. Његова риба није била ходала.
+104. Његова риба није била ходала.
      Njegova riba nije bila hodala.
      [czynna, oznajmujący, pluskvamperfekat, oznajmujące, przeczące]
-114. Да ли јефтини сир не би био дат од стране сваког дечака?
+105. Да ли јефтини сир не би био дат од стране сваког дечака?
      Da li jeftini sir ne bi bio dat od strane svakog dečaka?
      [bierna, przypuszczający, potencijal I, pytające, przeczące]
-115. Рибар није љубио моју птицу.
+106. Рибар није љубио моју птицу.
      Ribar nije ljubio moju pticu.
      [czynna, oznajmujący, perfekat, oznajmujące, przeczące]
-116. Да ли новинари не показаше јабуке?
+107. Да ли новинари не показаше јабуке?
      Da li novinari ne pokazaše jabuke?
      [czynna, oznajmujący, aorist, pytające, przeczące]
-117. Нека ја скувам наш кромпир!
+108. Нека ја скувам наш кромпир!
      Neka ja skuvam naš krompir!
      [czynna, rozkazujący, imperativ, oznajmujące, twierdzące]
-118. Нека она не отвори моју лепу ствар!
+109. Нека она не отвори моју лепу ствар!
      Neka ona ne otvori moju lepu stvar!
      [czynna, rozkazujący, imperativ, oznajmujące, przeczące]
-119. Да ли се ви облачасте?
+110. Да ли се ви облачасте?
      Da li se vi oblačaste?
      [czynna, oznajmujący, imperfekat, pytające, twierdzące]
-120. Ја сам се био смејао.
+111. Ја сам се био смејао.
      Ja sam se bio smejao.
      [czynna, oznajmujący, pluskvamperfekat, oznajmujące, twierdzące]
-121. Да ли писци носе њене лепе цветове?
+112. Да ли писци носе њене лепе цветове?
      Da li pisci nose njene lepe cvetove?
      [czynna, oznajmujący, prezent, pytające, twierdzące]
-122. Ти би се била облачила.
+113. Ти би се била облачила.
      Ti bi se bila oblačila.
      [czynna, przypuszczający, potencijal II, oznajmujące, twierdzące]
-123. Ако се ти очеви буду осмехнули…
+114. Ако се ти очеви буду осмехнули…
      Ako se ti očevi budu osmehnuli…
      [czynna, oznajmujący, futur II, oznajmujące, twierdzące]
-124. Они људи скоче.
-     Oni ljudi skoče.
-     [czynna, oznajmujący, prezent, oznajmujące, twierdzące]
-125. Ако ми будемо гледале дрвено позориште…
+115. Ако ми будемо гледале дрвено позориште…
      Ako mi budemo gledale drveno pozorište…
      [czynna, oznajmujący, futur II, oznajmujące, twierdzące]
-126. Ви се свађајте!
+116. Ви се свађајте!
      Vi se svađajte!
      [czynna, rozkazujący, imperativ, oznajmujące, twierdzące]
-127. Ако један велики краљ буде побеђен од стране малог рибара…
+117. Ако један велики краљ буде побеђен од стране малог рибара…
      Ako jedan veliki kralj bude pobeđen od strane malog ribara…
      [bierna, oznajmujący, futur II, oznajmujące, twierdzące]
-128. Мокри краљ га отвори.
+118. Мокри краљ га отвори.
      Mokri kralj ga otvori.
      [czynna, oznajmujący, aorist, oznajmujące, twierdzące]
-129. Слаби новинар ће га куповати.
+119. Слаби новинар ће га куповати.
      Slabi novinar će ga kupovati.
      [czynna, oznajmujący, futur I, oznajmujące, twierdzące]
-130. Они ће се умити.
+120. Они ће се умити.
      Oni će se umiti.
      [czynna, oznajmujący, futur I, oznajmujące, twierdzące]
-131. Прљави војник није пробао једно скупо млеко.
+121. Прљави војник није пробао једно скупо млеко.
      Prljavi vojnik nije probao jedno skupo mleko.
      [czynna, oznajmujący, perfekat, oznajmujące, przeczące]
-132. Да ли би наш студент чекао спорог оца?
+122. Да ли би наш студент чекао спорог оца?
      Da li bi naš student čekao sporog oca?
      [czynna, przypuszczający, potencijal I, pytające, twierdzące]
-133. Ваш црвени хлеб ће бити куван од стране вашег госта.
+123. Ваш црвени хлеб ће бити куван од стране вашег госта.
      Vaš crveni hleb će biti kuvan od strane vašeg gosta.
      [bierna, oznajmujący, futur I, oznajmujące, twierdzące]
-134. Да ли су тихе улице биле очишћене од стране сестре?
+124. Да ли су тихе улице биле очишћене од стране сестре?
      Da li su tihe ulice bile očišćene od strane sestre?
      [bierna, oznajmujący, perfekat, pytające, twierdzące]
-135. Ако се оне буду попеле…
+125. Ако се оне буду попеле…
      Ako se one budu popele…
      [czynna, oznajmujący, futur II, oznajmujące, twierdzące]
-136. Ми отидимо!
+126. Ми отидимо!
      Mi otidimo!
      [czynna, rozkazujący, imperativ, oznajmujące, twierdzące]
-137. Тај сусед би платио мој лепи брод.
+127. Тај сусед би платио мој лепи брод.
      Taj sused bi platio moj lepi brod.
      [czynna, przypuszczający, potencijal I, oznajmujące, twierdzące]
-138. Онај млади медвед се одмара.
+128. Онај млади медвед се одмара.
      Onaj mladi medved se odmara.
      [czynna, oznajmujący, aorist, oznajmujące, twierdzące]
-139. Ви певајте ову познату песму!
+129. Ви певајте ову познату песму!
      Vi pevajte ovu poznatu pesmu!
      [czynna, rozkazujący, imperativ, oznajmujące, twierdzące]
-140. Да ли ће њихови гладни учитељи попити вашу слабу кафу?
+130. Да ли ће њихови гладни учитељи попити вашу слабу кафу?
      Da li će njihovi gladni učitelji popiti vašu slabu kafu?
      [czynna, oznajmujący, futur I, pytające, twierdzące]
-141. Једно пуно село не би гледано од стране писца.
+131. Једно пуно село не би гледано од стране писца.
      Jedno puno selo ne bi gledano od strane pisca.
      [bierna, oznajmujący, aorist, oznajmujące, przeczące]
-142. Ви бројте оног уморног сељака!
+132. Ви бројте оног уморног сељака!
      Vi brojte onog umornog seljaka!
      [czynna, rozkazujący, imperativ, oznajmujące, twierdzące]
-143. Ваш познати новинар би се заљубио.
+133. Ваш познати новинар би се заљубио.
      Vaš poznati novinar bi se zaljubio.
      [czynna, przypuszczający, potencijal I, oznajmujące, twierdzące]
-144. Да ли би се овај гост попео?
+134. Да ли би се овај гост попео?
      Da li bi se ovaj gost popeo?
      [czynna, przypuszczający, potencijal I, pytające, twierdzące]
-145. Нека ја продам топло вино!
+135. Нека ја продам топло вино!
      Neka ja prodam toplo vino!
      [czynna, rozkazujący, imperativ, oznajmujące, twierdzące]
-146. Њихове јаке девојке би их бациле.
+136. Њихове јаке девојке би их бациле.
      Njihove jake devojke bi ih bacile.
      [czynna, przypuszczający, potencijal I, oznajmujące, twierdzące]
-147. Да ли се ваш храбри човек не би био одмарао?
+137. Да ли се ваш храбри човек не би био одмарао?
      Da li se vaš hrabri čovek ne bi bio odmarao?
      [czynna, przypuszczający, potencijal II, pytające, przeczące]
-148. Ти би скувао један колач.
+138. Ти би скувао један колач.
      Ti bi skuvao jedan kolač.
      [czynna, przypuszczający, potencijal I, oznajmujące, twierdzące]
-149. Ми знасмо оног радника.
+139. Ми знасмо оног радника.
      Mi znasmo onog radnika.
      [czynna, oznajmujący, aorist, oznajmujące, twierdzące]
-150. Његови пријатељи не ћутаху.
+140. Његови пријатељи не ћутаху.
      Njegovi prijatelji ne ćutahu.
      [czynna, oznajmujący, imperfekat, oznajmujące, przeczące]
-151. Ви живите.
+141. Ви живите.
      Vi živite.
      [czynna, oznajmujący, prezent, oznajmujące, twierdzące]
-152. Ми се не бисмо пробудиле.
+142. Ми се не бисмо пробудиле.
      Mi se ne bismo probudile.
      [czynna, przypuszczający, potencijal I, oznajmujące, przeczące]
-153. Ружне жене би се заљубиле.
+143. Ружне жене би се заљубиле.
      Ružne žene bi se zaljubile.
      [czynna, przypuszczający, potencijal I, oznajmujące, twierdzące]
-154. Наши непознати људи нису затворили ваше ножеве.
+144. Наши непознати људи нису затворили ваше ножеве.
      Naši nepoznati ljudi nisu zatvorili vaše noževe.
      [czynna, oznajmujący, perfekat, oznajmujące, przeczące]
-155. Учитељица покаже обичне папире.
-     Učiteljica pokaže obične papire.
-     [czynna, oznajmujący, prezent, oznajmujące, twierdzące]
-156. Ти их заборави!
+145. Ти их заборави!
      Ti ih zaboravi!
      [czynna, rozkazujący, imperativ, oznajmujące, twierdzące]
-157. Нека сјајна учитељица ће се умити.
+146. Нека сјајна учитељица ће се умити.
      Neka sjajna učiteljica će se umiti.
      [czynna, oznajmujący, futur I, oznajmujące, twierdzące]
-158. Сваки лепи зец је лежао.
+147. Сваки лепи зец је лежао.
      Svaki lepi zec je ležao.
      [czynna, oznajmujący, perfekat, oznajmujące, twierdzące]
-159. Нека се ја не осмехнем!
+148. Нека се ја не осмехнем!
      Neka se ja ne osmehnem!
      [czynna, rozkazujący, imperativ, oznajmujące, przeczące]
-160. Они ће ловити његову домаћу краву.
+149. Они ће ловити његову домаћу краву.
      Oni će loviti njegovu domaću kravu.
      [czynna, oznajmujący, futur I, oznajmujące, twierdzące]
-161. Да ли твој познати војник касни?
+150. Да ли твој познати војник касни?
      Da li tvoj poznati vojnik kasni?
      [czynna, oznajmujący, aorist, pytające, twierdzące]
-162. Њихова мајка ће се шетати.
+151. Њихова мајка ће се шетати.
      Njihova majka će se šetati.
      [czynna, oznajmujący, futur I, oznajmujące, twierdzące]
-163. Нека ваши лекари знају девојке!
+152. Нека ваши лекари знају девојке!
      Neka vaši lekari znaju devojke!
      [czynna, rozkazujący, imperativ, oznajmujące, twierdzące]
-164. Ми се немојмо пробудити!
+153. Ми се немојмо пробудити!
      Mi se nemojmo probuditi!
      [czynna, rozkazujący, imperativ, oznajmujące, przeczące]
-165. Ако древни уговор не буде написан од стране гласног радника…
+154. Ако древни уговор не буде написан од стране гласног радника…
      Ako drevni ugovor ne bude napisan od strane glasnog radnika…
      [bierna, oznajmujący, futur II, oznajmujące, przeczące]
-166. Слика не би била написана од стране малог суседа.
+155. Слика не би била написана од стране малог суседа.
      Slika ne bi bila napisana od strane malog suseda.
      [bierna, przypuszczający, potencijal I, oznajmujące, przeczące]
-167. Нека оне оставе њену велику кост!
+156. Нека оне оставе њену велику кост!
      Neka one ostave njenu veliku kost!
      [czynna, rozkazujący, imperativ, oznajmujące, twierdzące]
-168. Ваш лав се не врати.
-     Vaš lav se ne vrati.
-     [czynna, oznajmujący, prezent, oznajmujące, przeczące]
-169. Они би били свирани.
+157. Они би били свирани.
      Oni bi bili svirani.
      [bierna, przypuszczający, potencijal I, oznajmujące, twierdzące]
-170. Оне би посадиле сваки жути цвет.
+158. Оне би посадиле сваки жути цвет.
      One bi posadile svaki žuti cvet.
      [czynna, przypuszczający, potencijal I, oznajmujące, twierdzące]
-171. Да ли неки велики лопов не сагради ову зграду?
+159. Да ли неки велики лопов не сагради ову зграду?
      Da li neki veliki lopov ne sagradi ovu zgradu?
      [czynna, oznajmujący, aorist, pytające, przeczące]
-172. Да ли би твоја мала карта била написана од стране сиромашне девојке?
+160. Да ли би твоја мала карта била написана од стране сиромашне девојке?
      Da li bi tvoja mala karta bila napisana od strane siromašne devojke?
      [bierna, przypuszczający, potencijal I, pytające, twierdzące]
-173. Ви уништите слатку воду!
+161. Ви уништите слатку воду!
      Vi uništite slatku vodu!
      [czynna, rozkazujący, imperativ, oznajmujące, twierdzące]
-174. Ви радите!
+162. Ви радите!
      Vi radite!
      [czynna, rozkazujący, imperativ, oznajmujące, twierdzące]
-175. Нека љути вук живи!
+163. Нека љути вук живи!
      Neka ljuti vuk živi!
      [czynna, rozkazujący, imperativ, oznajmujące, twierdzące]
-176. Ако моја чудна крава не буде љубљена од стране љубазних полицајаца…
+164. Ако моја чудна крава не буде љубљена од стране љубазних полицајаца…
      Ako moja čudna krava ne bude ljubljena od strane ljubaznih policajaca…
      [bierna, oznajmujący, futur II, oznajmujące, przeczące]
-177. Нека она дођу!
+165. Нека она дођу!
      Neka ona dođu!
      [czynna, rozkazujący, imperativ, oznajmujące, twierdzące]
-178. Нека се он не радује!
+166. Нека се он не радује!
      Neka se on ne raduje!
      [czynna, rozkazujący, imperativ, oznajmujące, przeczące]
-179. Да ли чудни вук чува непознате девојке?
+167. Да ли чудни вук чува непознате девојке?
      Da li čudni vuk čuva nepoznate devojke?
      [czynna, oznajmujący, prezent, pytające, twierdzące]
-180. Да ли она не учи сваку вредну вест?
+168. Да ли она не учи сваку вредну вест?
      Da li ona ne uči svaku vrednu vest?
      [czynna, oznajmujący, aorist, pytające, przeczące]
-181. Њен гладни пас не лајаше.
+169. Њен гладни пас не лајаше.
      Njen gladni pas ne lajaše.
      [czynna, oznajmujący, imperfekat, oznajmujące, przeczące]
-182. Она би била позајмила посебни уговор.
+170. Она би била позајмила посебни уговор.
      Ona bi bila pozajmila posebni ugovor.
      [czynna, przypuszczający, potencijal II, oznajmujące, twierdzące]
-183. Нека медведи иду!
+171. Нека медведи иду!
      Neka medvedi idu!
      [czynna, rozkazujący, imperativ, oznajmujące, twierdzące]
-184. Да ли ће свеже јело бити кувано од стране једног озбиљног дечака?
+172. Да ли ће свеже јело бити кувано од стране једног озбиљног дечака?
      Da li će sveže jelo biti kuvano od strane jednog ozbiljnog dečaka?
      [bierna, oznajmujący, futur I, pytające, twierdzące]
-185. Један болесни човек неће спавати.
+173. Један болесни човек неће спавати.
      Jedan bolesni čovek neće spavati.
      [czynna, oznajmujący, futur I, oznajmujące, przeczące]
-186. Нека ја седим!
+174. Нека ја седим!
      Neka ja sedim!
      [czynna, rozkazujący, imperativ, oznajmujące, twierdzące]
-187. Ми мрзимо једну тужну рибу!
+175. Ми мрзимо једну тужну рибу!
      Mi mrzimo jednu tužnu ribu!
      [czynna, rozkazujący, imperativ, oznajmujące, twierdzące]
-188. Ако његова велика сестра буде прала камен…
+176. Ако његова велика сестра буде прала камен…
      Ako njegova velika sestra bude prala kamen…
      [czynna, oznajmujący, futur II, oznajmujące, twierdzące]
-189. Ти немој послати уговор!
+177. Ти немој послати уговор!
      Ti nemoj poslati ugovor!
      [czynna, rozkazujący, imperativ, oznajmujące, przeczące]
-190. Ти вас тражи!
+178. Ти вас тражи!
      Ti vas traži!
      [czynna, rozkazujący, imperativ, oznajmujące, twierdzące]
-191. Глупи медвед је био чекан од стране њихових полицајаца.
+179. Глупи медвед је био чекан од стране њихових полицајаца.
      Glupi medved je bio čekan od strane njihovih policajaca.
      [bierna, oznajmujący, perfekat, oznajmujące, twierdzące]
-192. Да ли ће његова лепа жена цртати сјајне возаче?
+180. Да ли ће његова лепа жена цртати сјајне возаче?
      Da li će njegova lepa žena crtati sjajne vozače?
      [czynna, oznajmujący, futur I, pytające, twierdzące]
-193. Ја сам био мржен.
+181. Ја сам био мржен.
      Ja sam bio mržen.
      [bierna, oznajmujący, perfekat, oznajmujące, twierdzące]
-194. Човек побегне.
-     Čovek pobegne.
-     [czynna, oznajmujący, prezent, oznajmujące, twierdzące]
-195. Она не радише.
+182. Она не радише.
      Ona ne radiše.
      [czynna, oznajmujący, aorist, oznajmujące, przeczące]
-196. Ја нисам био дошао.
+183. Ја нисам био дошао.
      Ja nisam bio došao.
      [czynna, oznajmujący, pluskvamperfekat, oznajmujące, przeczące]
-197. Да ли ћемо ми снимити мог тужног пријатеља?
+184. Да ли ћемо ми снимити мог тужног пријатеља?
      Da li ćemo mi snimiti mog tužnog prijatelja?
      [czynna, oznajmujący, futur I, pytające, twierdzące]
-198. Ти не сеђаше.
+185. Ти не сеђаше.
      Ti ne seđaše.
      [czynna, oznajmujący, imperfekat, oznajmujące, przeczące]
-199. Сиромашни сусед би чекао глупог студента.
+186. Сиромашни сусед би чекао глупог студента.
      Siromašni sused bi čekao glupog studenta.
      [czynna, przypuszczający, potencijal I, oznajmujące, twierdzące]
-200. Да ли су твоји весели возачи запалили моје кости?
+187. Да ли су твоји весели возачи запалили моје кости?
      Da li su tvoji veseli vozači zapalili moje kosti?
      [czynna, oznajmujący, perfekat, pytające, twierdzące]
+188. Да ли се онај јаки кувар не би бојао?
+     Da li se onaj jaki kuvar ne bi bojao?
+     [czynna, przypuszczający, potencijal I, pytające, przeczące]
+189. Ако она буде платила мокри сто…
+     Ako ona bude platila mokri sto…
+     [czynna, oznajmujący, futur II, oznajmujące, twierdzące]
+190. Кратка песма ће бити свирана од стране овог сјајног госта.
+     Kratka pesma će biti svirana od strane ovog sjajnog gosta.
+     [bierna, oznajmujący, futur I, oznajmujące, twierdzące]
+191. Посебна књига беше снимљена од стране његовог тихог писца.
+     Posebna knjiga beše snimljena od strane njegovog tihog pisca.
+     [bierna, oznajmujący, imperfekat, oznajmujące, twierdzące]
+192. Ти кључеви нису били сломљени од стране мојих рибара.
+     Ti ključevi nisu bili slomljeni od strane mojih ribara.
+     [bierna, oznajmujący, perfekat, oznajmujące, przeczące]
+193. Она би очистила чашу.
+     Ona bi očistila čašu.
+     [czynna, przypuszczający, potencijal I, oznajmujące, twierdzące]
+194. Јаки студент би се био насмејао.
+     Jaki student bi se bio nasmejao.
+     [czynna, przypuszczający, potencijal II, oznajmujące, twierdzące]
+195. Она се играше.
+     Ona se igraše.
+     [czynna, oznajmujący, imperfekat, oznajmujące, twierdzące]
+196. Јаки краљ се био попео.
+     Jaki kralj se bio popeo.
+     [czynna, oznajmujący, pluskvamperfekat, oznajmujące, twierdzące]
+197. Ми не беремо цвет.
+     Mi ne beremo cvet.
+     [czynna, oznajmujący, prezent, oznajmujące, przeczące]
+198. Сваки певач не ћута.
+     Svaki pevač ne ćuta.
+     [czynna, oznajmujący, aorist, oznajmujące, przeczące]
+199. Гласни сусед не ходаше.
+     Glasni sused ne hodaše.
+     [czynna, oznajmujący, imperfekat, oznajmujące, przeczące]
+200. Ви једите неке сиреве!
+     Vi jedite neke sireve!
+     [czynna, rozkazujący, imperativ, oznajmujące, twierdzące]
 
 ==========================================================================================
 PODSUMOWANIE
 ==========================================================================================
-Liczba poprawnych kombinacji (czasownik × strona × tryb × czas × typ × polaryzacja): 6236
+Liczba poprawnych kombinacji (czasownik × strona × tryb × czas × typ × polaryzacja): 5996
 Pliki w 'wyniki\lab05': raport.txt, rzeczowniki.csv, czasowniki.csv, przymiotniki.csv, pelna_odmiana.csv, losowe_zdania.csv

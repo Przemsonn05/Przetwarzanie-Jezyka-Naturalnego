@@ -19,7 +19,7 @@ from collections import Counter, defaultdict
 import numpy as np
 
 from wspolne import (CLEAN_FILE, PARSED_FILE, RAW_FILE, RESULTS_DIR, SEM_PARSED_FILE, SERBIAN_ALPHABET,
-                     setup_console)
+                     odmiana, setup_console)
 
 ALPHA = set(SERBIAN_ALPHABET)
 
@@ -168,7 +168,7 @@ def run_checks():
     check(4, "wybrane rzeczowniki to te najczęściej będące dopełnieniem tych czasowników",
           all(per_noun[n] >= threshold for n in noun_names)
           and sum(1 for c in per_noun.values() if c > threshold) <= len(noun_names),
-          f"próg: {threshold} fraz VO")
+          f"próg: {threshold} {odmiana(threshold, 'fraza', 'frazy', 'fraz')} VO")
     neurons = read_csv("lab04", "neurony.csv")
     weights = read_csv("lab04", "wagi_neuronow.csv")
     assign = read_csv("lab04", "przypisanie_rzeczownikow.csv")
@@ -233,9 +233,12 @@ def run_checks():
     bad = [f"{a} ≠ {b}" for a, b in golden if a != b]
     check(5, "zdania wzorcowe (sprawdzone ręcznie) generowane dokładnie",
           not bad, f"{len(golden) - len(bad)}/{len(golden)}" + (": " + "; ".join(bad) if bad else ""))
-    check(5, "niemożliwe kombinacje są odrzucane (imperfekt dokonanych, bierna nieprzechodnich, "
-             "pytający rozkazujący)",
+    check(5, "niemożliwe kombinacje są odrzucane (imperfekt i samodzielny prezent dokonanych, "
+             "bierna nieprzechodnich, pytający rozkazujący)",
           R(PR("1", "sg", "m"), verb["pročitati"], NP(noun["knjiga"]), "imperfekat") is None
+          and R(PR("1", "sg", "m"), verb["pročitati"], NP(noun["knjiga"]), "prezent") is None
+          and R(PR("1", "sg", "m"), verb["pročitati"], NP(noun["knjiga"]), "imperativ",
+                mood="rozkazujący") == "Neka ja pročitam knjigu!"
           and R(PR("1", "sg", "m"), verb["spavati"], None, "prezent", voice="bierna") is None
           and R(PR("2", "sg", "m"), verb["čitati"], NP(noun["knjiga"]), "imperativ", mood="rozkazujący",
                 stype="pytające") is None)

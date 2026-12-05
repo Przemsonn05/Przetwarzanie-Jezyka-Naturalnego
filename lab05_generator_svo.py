@@ -26,6 +26,8 @@ Gramatyka, o którą dba generator:
     (Ja sam ga video. On se smejao. Da li si je ti video?),
   - zaimek dzierżawczy zwrotny svoj, gdy posiadaczem jest podmiot (Ja čitam svoju knjigu),
   - imperfekat tylko od czasowników niedokonanych, strona bierna tylko od przechodnich,
+  - prezent czasownika dokonanego nie występuje w samodzielnym zdaniu (nie oznacza teraźniejszości),
+    tylko po "neka" / "ako" (Neka pročitam knjigu!), więc w trybie oznajmującym jest odrzucany,
   - przeczenie trybu rozkazującego: "ne" + imperatyw (niedokonane), "nemoj" + bezokolicznik
     (dokonane),
   - ograniczenia semantyczne (pas jede meso, ale nie knjiga jede psa).
@@ -281,6 +283,8 @@ def realize(subj, verb, obj, tense, mood="oznajmujący", stype="oznajmujące",
 
     if mood == "oznajmujący":
         if tense == "prezent":
+            if verb.asp == "pf":
+                return None  # "Ja pročitam knjigu." - prezent dokonany tylko w zdaniu zależnym / z "neka"
             rest = (["ne"] if neg else []) + [verb.present(i)]
         elif tense == "perfekat":
             if neg:
