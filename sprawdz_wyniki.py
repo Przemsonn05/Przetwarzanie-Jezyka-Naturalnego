@@ -243,7 +243,18 @@ def run_checks():
           and R(PR("2", "sg", "m"), verb["čitati"], NP(noun["knjiga"]), "imperativ", mood="rozkazujący",
                 stype="pytające") is None)
     gen = g.Generator(123)
-    sents = [g.cyr(gen.sentence()[0]) for _ in range(2000)]
+    drawn = [gen.sentence() for _ in range(2000)]
+    sents = [g.cyr(d[0]) for d in drawn]
+
+    def breaks_limits(phrase, v, role):
+        if not isinstance(phrase, NP):
+            return False
+        lemma = phrase.noun["lemma"]
+        only = getattr(v, role + "_only", None)
+        return (only is not None and lemma not in only) or lemma in getattr(v, role + "_not", ())
+    wrong = [d[0] for d in drawn if breaks_limits(d[1], d[2], "subj") or breaks_limits(d[3], d[2], "obj")]
+    check(5, "2000 losowych zdań: przestrzegane zawężenia znaczeniowe (np. nie „czytać film”, "
+             "„zapalić jezioro”, „krowa szczeka”)", not wrong, "; ".join(wrong[:3]))
     allowed = ALPHA | {c.upper() for c in ALPHA} | set(" .?!…")
     check(5, "2000 losowych zdań: tylko cyrylica serbska, wielka litera na początku, znak końca zdania",
           all(set(x) <= allowed and x[0].isupper() and x[-1] in ".?!…" for x in sents))

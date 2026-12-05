@@ -56,6 +56,18 @@ GLOSSARY = {
     "пратити": "śledzić / towarzyszyć", "убити": "zabić", "завршити": "zakończyć", "именовати": "mianować",
     "одржати": "utrzymać / przeprowadzić", "испунити": "spełnić", "проглашавати": "ogłaszać",
     "проширити": "rozszerzyć", "претрпети": "ponieść / doznać",
+    "омогућавати": "umożliwiać", "захтевати": "wymagać / żądać", "стварати": "tworzyć",
+    "развити": "rozwinąć", "значити": "znaczyć", "означавати": "oznaczać", "узроковати": "spowodować",
+    "омогућити": "umożliwić", "направити": "zrobić", "производити": "produkować / wytwarzać",
+    "одређивати": "określać", "показивати": "pokazywać", "играти": "grać", "повећавати": "zwiększać",
+    "подржавати": "wspierać", "произвести": "wyprodukować / wytworzyć", "обезбеђивати": "zapewniać",
+    "повећати": "zwiększyć", "смањивати": "zmniejszać", "дефинисати": "definiować / zdefiniować",
+    "открити": "odkryć", "обезбедити": "zapewnić", "делити": "dzielić", "правити": "robić",
+    "одиграти": "rozegrać / odegrać", "градити": "budować", "контролисати": "kontrolować",
+    "видети": "widzieć", "објавити": "ogłosić / opublikować", "написати": "napisać",
+    "описивати": "opisywać", "спречавати": "zapobiegać", "регулисати": "regulować",
+    "одражавати": "odzwierciedlać", "преносити": "przenosić / przekazywać", "следити": "podążać / śledzić",
+    "описати": "opisać", "приказивати": "przedstawiać / ukazywać", "губити": "tracić",
 
     # --- lab 4: rzeczowniki ---
     "име": "imię / nazwa", "титула": "tytuł", "одлука": "decyzja", "право": "prawo", "медаља": "medal",

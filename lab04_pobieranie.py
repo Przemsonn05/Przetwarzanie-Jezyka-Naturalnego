@@ -12,7 +12,8 @@ medycyna, sport, technika, gospodarka, wojsko...). Różnorodność tematów jes
 
 Kroki:
   1. pobieram artykuły z listy SEED_TITLES (po kilka z każdej dziedziny),
-  2. z każdego z nich biorę kilka losowych linków do innych artykułów (ta sama dziedzina),
+  2. z każdego z nich biorę kilka losowych linków do innych artykułów (zapisywanych pod
+     dziedziną artykułu startowego, choć tematycznie mogą od niej odbiegać),
   3. pomijam artykuły krótkie, listy, artykuły już obecne w korpusie z lab 1,
   4. kończę po zebraniu TARGET_LENGTH znaków.
 
@@ -50,7 +51,7 @@ SEED_TITLES = {
                              "Огледало", "Лампа", "Посуђе", "Текстил", "Вуна", "Кожа (материјал)", "Свила"],
     "budynki i miasto": ["Кућа", "Зграда", "Мост", "Дворац", "Тврђава", "Црква", "Џамија", "Храм",
                          "Архитектура", "Пут", "Улица", "Трг", "Град", "Село", "Школа", "Болница",
-                         "Позориште", "Музеј", "Библиотека", "Стадион", "Аеродром", "Лука", "Бањa"],
+                         "Позориште", "Музеј", "Библиотека", "Стадион", "Аеродром", "Лука", "Бања"],
     "transport": ["Аутомобил", "Аутобус", "Воз", "Железница", "Авион", "Брод", "Бицикл", "Мотоцикл",
                   "Камион", "Трамвај", "Метро", "Подморница", "Хеликоптер", "Ракета", "Саобраћај"],
     "muzyka i sztuka": ["Музика", "Гитара", "Клавир", "Виолина", "Бубањ", "Опера", "Песма", "Оркестар",

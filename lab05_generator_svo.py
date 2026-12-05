@@ -435,8 +435,9 @@ class Generator:
     def __init__(self, seed=None):
         self.rng = random.Random(seed)
         self.verbs = [Verb(v) for v in VERBS]
-    def noun_phrase(self, classes):
-        candidates = [n for n in NOUNS if set(n["classes"]) & set(classes)]
+    def noun_phrase(self, classes, only=None, banned=()):
+        candidates = [n for n in NOUNS if set(n["classes"]) & set(classes)
+                      and (only is None or n["lemma"] in only) and n["lemma"] not in banned]
         noun = self.rng.choice(candidates)
         det = self.rng.choice(DETERMINERS) if self.rng.random() < 0.55 else None
         singular_only = noun["mass"] or (det and det[3])
@@ -449,10 +450,10 @@ class Generator:
         options = [k for k in PRONOUNS if ("H" in classes or k[0] == "3") and k[:2] != exclude]
         return Pronoun(*self.rng.choice(options))
 
-    def phrase(self, classes, pronoun_prob, exclude=None):
+    def phrase(self, classes, pronoun_prob, exclude=None, only=None, banned=()):
         if self.rng.random() < pronoun_prob:
             return self.pronoun(classes, exclude)
-        return self.noun_phrase(classes)
+        return self.noun_phrase(classes, only, banned)
 
     def random_features(self, verb):
         voice = "bierna" if verb.transitive and self.rng.random() < 0.25 else "czynna"
@@ -470,11 +471,13 @@ class Generator:
             feats = self.random_features(verb)
             # w trybie rozkazującym podmiotem jest zwykle zaimek 2. os. (ti, vi) lub 1. os. lm. (mi)
             p_pron = 0.8 if feats["mood"] == "rozkazujący" else 0.35
-            subj = self.phrase(verb.subj, p_pron)
+            subj = self.phrase(verb.subj, p_pron, only=getattr(verb, "subj_only", None),
+                               banned=getattr(verb, "subj_not", ()))
             obj = None
             if verb.transitive:
                 obj = self.phrase(verb.obj, 0.2, exclude=(subj.person, subj.number)
-                                  if isinstance(subj, Pronoun) else None)
+                                  if isinstance(subj, Pronoun) else None,
+                                  only=getattr(verb, "obj_only", None), banned=getattr(verb, "obj_not", ()))
             text = realize(subj, verb, obj, **feats)
             if text:
                 return text, subj, verb, obj, feats

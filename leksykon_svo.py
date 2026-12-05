@@ -328,6 +328,54 @@ V("popeti", "popnem", "popnu", "pf", "refl", None, "HA", "", "wspiąć się")
 V("zaljubiti", "zaljubim", "zaljube", "pf", "refl", None, "H", "", "zakochać się")
 V("osmehnuti", "osmehnem", "osmehnu", "pf", "refl", None, "H", "", "uśmiechnąć się")
 
+# Zawężenia na poziomie pojedynczych wyrazów. Klasa semantyczna bywa za szeroka: do klasy T
+# (teksty, dzieła) należy też film i obraz, ale "czytać film" nie ma sensu; do zwierząt należy
+# krowa, ale szczeka tylko pies. Dla takich czasowników podaję wprost, które rzeczowniki są
+# dozwolone (*_only) albo wykluczone (*_not) jako podmiot (subj) lub dopełnienie (obj).
+_NO_BUY = {"zakon", "vest", "reč", "ulica", "jezero", "grad", "most", "selo", "srce", "zub"}
+_NO_FISH = {"riba"}
+LIMITS = {
+    "čitati": {"obj_not": {"film", "slika"}},
+    "pročitati": {"obj_not": {"film", "slika"}},
+    "pisati": {"obj_not": {"slika", "karta"}},
+    "napisati": {"obj_not": {"slika", "karta"}},
+    "potpisati": {"obj_only": {"pismo", "zakon", "ugovor", "knjiga", "slika"}},
+    "slušati": {"obj_not": {"slika", "karta", "zakon", "ugovor", "knjiga", "pismo", "film"}},
+    "učiti": {"obj_not": {"film", "slika", "vest", "ugovor"}},
+    "naučiti": {"obj_not": {"film", "slika", "vest", "ugovor"}},
+    "snimiti": {"obj_not": {"zakon", "ugovor", "karta"}},
+    "zapaliti": {"obj_only": {"papir", "sto", "kuća", "zgrada", "selo", "grad", "dvorac", "crkva", "škola",
+                              "pozorište", "most", "automobil", "brod"}},
+    "otvoriti": {"obj_only": {"prozor", "torba", "knjiga", "pismo", "kuća", "škola", "crkva", "pozorište",
+                              "zgrada", "dvorac", "most"}},
+    "zatvoriti": {"obj_only": {"prozor", "torba", "knjiga", "pismo", "kuća", "škola", "crkva", "pozorište",
+                               "zgrada", "dvorac", "most"}},
+    "prati": {"obj_not": {"srce", "papir", "računar", "telefon"}},
+    "oprati": {"obj_not": {"srce", "papir", "računar", "telefon"}},
+    "očistiti": {"obj_not": {"srce"}},
+    "popraviti": {"obj_not": {"srce", "kost", "kamen"}},
+    "seći": {"obj_only": {"hleb", "sir", "kolač", "krompir", "jabuka", "meso", "voće", "povrće", "jaje",
+                          "riba", "papir", "cvet"}},
+    "graditi": {"obj_not": {"jezero"}},
+    "sagraditi": {"obj_not": {"jezero"}},
+    "napasti": {"obj_not": {"jezero"}},
+    "kupiti": {"obj_not": _NO_BUY},
+    "kupovati": {"obj_not": _NO_BUY},
+    "prodati": {"obj_not": _NO_BUY},
+    "platiti": {"obj_not": {"zakon", "reč", "vest"}},
+    "dati": {"obj_not": {"zakon"}},
+    "izgubiti": {"obj_not": {"zakon"}},
+    "pozajmiti": {"obj_not": {"zakon", "vest", "reč"}},
+    "baciti": {"obj_not": {"zakon", "vest", "film"}},
+    "leteti": {"subj_only": {"ptica", "orao"}},
+    "lajati": {"subj_only": {"pas"}},
+    "hodati": {"subj_not": _NO_FISH}, "trčati": {"subj_not": _NO_FISH}, "sedeti": {"subj_not": _NO_FISH},
+    "šetati": {"subj_not": _NO_FISH}, "popeti": {"subj_not": _NO_FISH}, "kupati": {"subj_not": _NO_FISH},
+    "stajati": {"subj_not": {"jezero", "ulica"}},
+}
+for _v in VERBS:
+    _v.update(LIMITS.get(_v["inf"], {}))
+
 
 # ---------------------------------------------------------------------------
 # PRZYMIOTNIKI (forma określona, rodzaj męski, mianownik l. poj.), znaczenie, klasy rzeczowników,

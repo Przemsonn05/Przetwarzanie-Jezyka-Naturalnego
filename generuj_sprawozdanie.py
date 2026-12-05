@@ -135,7 +135,9 @@ def box(title, text):
     story.append(Spacer(1, 6))
 
 
-def table(rows, widths, caption=None, font_size=7.5, header_rows=1):
+def table(rows, widths, caption=None, font_size=7.5, header_rows=1, split=False):
+    """split=True: tabela może zacząć się na bieżącej stronie i przejść na następną
+    (zamiast przenosić ją w całości i zostawiać pustą stronę)."""
     cell = ParagraphStyle("c", parent=S["cell"], fontSize=font_size, leading=font_size + 2)
     head = ParagraphStyle("h", parent=cell, fontName="DejaVu-Bold", textColor=colors.white)
     data = [[Paragraph(str(c), head if i < header_rows else cell) for c in row]
@@ -156,7 +158,14 @@ def table(rows, widths, caption=None, font_size=7.5, header_rows=1):
         parts.append(Paragraph(f"Tabela {counters['tab']}. {caption}", S["caption"]))
     # KeepTogether przenosi krótką tabelę w całości na następną stronę; tabelę dłuższą
     # niż strona dzieli normalnie, a nagłówek rozdziału zostaje z jej początkiem
-    add(*parts, keep=True)
+    if split:
+        # keepWithNext nagłówka skleiłby go z całą tabelą i przeniósł ją w całości na następną stronę
+        for h in pending_headings:
+            h.style = ParagraphStyle(h.style.name + "_split", parent=h.style, keepWithNext=0)
+        story.extend(pending_headings + parts)
+        pending_headings.clear()
+    else:
+        add(*parts, keep=True)
     story.append(Spacer(1, 4))
 
 
@@ -312,6 +321,7 @@ def title_page():
       "(klasyfikator rzeczowników – sieć Kohonena)", "subtitle")
     story.append(Spacer(1, 3 * cm))
     rows = [["Autor", AUTHOR or "...................................................."],
+            ["Prowadzący", "dr inż. Mirosław Gajer"],
             ["Język korpusu", "serbski (cyrylica, 30 liter)"],
             ["Źródło danych", "serbska Wikipedia (sr.wikipedia.org), API MediaWiki"],
             ["Język programowania", "Python 3 (numpy, scipy, matplotlib, networkx, stanza, reportlab)"],
@@ -373,8 +383,9 @@ def introduction():
             ["prawdopodobieństwo p", "udział litery w tekście: p = liczba wystąpień / liczba wszystkich liter"],
             ["entropia H", "średnia liczba bitów na znak, poniżej której nie da się zakodować tekstu "
                            "(miara „nieprzewidywalności” tekstu)"],
-            ["kod Huffmana", "kod, w którym częste znaki dostają krótkie ciągi bitów, a rzadkie długie; "
-                             "najkrótszy możliwy kod przypisujący każdemu znakowi stały ciąg bitów"],
+            ["kod Huffmana", "kod o zmiennej długości: częste znaki dostają krótkie ciągi bitów, a rzadkie "
+                             "długie. Spośród kodów, w których każdy znak ma zawsze ten sam ciąg bitów, "
+                             "daje najkrótszy zakodowany tekst"],
             ["kod prefiksowy", "żaden kod nie jest początkiem innego, więc tekst da się odczytać bez separatorów"],
             ["prawo Zipfa", "częstość wyrazu jest odwrotnie proporcjonalna do jego miejsca w rankingu: "
                             "2. wyraz występuje ok. 2 razy rzadziej niż 1., 3. ok. 3 razy rzadziej itd."],
@@ -777,7 +788,11 @@ def lab4():
       f"{odmiana(len(sem_articles), 'artykuł', 'artykuły', 'artykułów')} (ok. 8 mln znaków) z różnych dziedzin: "
       "jedzenie i napoje, zwierzęta, rośliny, ubrania, budynki, transport, muzyka i sztuka, medycyna, "
       "sport, nauka i technika, gospodarka i polityka, wojsko, przyroda, rodzina. Do analizy użyto "
-      "obu korpusów razem.")
+      "obu korpusów razem. Skrypt pobiera najpierw artykuły startowe z każdej dziedziny, a potem "
+      "losowe artykuły, do których prowadzą z nich linki. Te drugie zapisuje pod dziedziną artykułu "
+      "startowego, choć tematycznie mogą od niej odbiegać – stąd w tabeli np. pierwiastki "
+      "Прометијум, Тантал i Радон w dziedzinie „ubrania i przedmioty” czy Бошњаци w „roślinach”. "
+      "Nie jest to błąd: celem było zróżnicowanie słownictwa, a nie dokładny podział tematyczny.")
     if sem_articles:
         domains = Counter(a.split("\t")[0] for a in sem_articles)
         table([["Dziedzina", "Artykułów", "Przykłady"]]
@@ -838,7 +853,7 @@ def lab4():
       f"Przykład – wektor rzeczownika <b>{example['rzeczownik']}</b> ma {len(nz)} niezerowych składowych, "
       "największe: " + ", ".join(f"{k} = {v}" for k, v in nz[:10]) + "; pozostałe składowe to zera. "
       f"Cały zbiór treningowy to macierz {len(train)} × 100 ({mono('wyniki/lab04/zbior_treningowy.csv')}). "
-      "Przed uczeniem wektory przygotowano w dwóch krokach:")
+      "Przed uczeniem wektory przygotowano w trzech krokach:")
     bullets([
         "<b>log(1 + x)</b> – zmniejsza wpływ bardzo częstych fraz, żeby jedna fraza nie zdominowała wektora,",
         "<b>waga IDF czasownika</b> = log(1000 / liczba rzeczowników łączących się z tym czasownikiem) – "
@@ -885,7 +900,7 @@ def lab4():
     p("4.6. Wynik – klastry rzeczowników", "h2")
     p("Na mapie (rys. niżej) każdy kwadrat to jeden neuron: numer i liczba rzeczowników, na "
       "niebiesko czasownik o największej wadze, na czerwono najczęstsze rzeczowniki, które do niego "
-      "trafiły, na zielono pole semantyczne (nasza interpretacja). Tło to U-macierz: jasne pola – "
+      "trafiły, na zielono pole semantyczne (moja interpretacja). Tło to U-macierz: jasne pola – "
       "neuron podobny do sąsiadów, ciemne – granica między skupieniami.")
     figure(os.path.join(R4, "mapa_kohonena.png"), 14, "Mapa Kohonena – 1000 rzeczowników na 50 neuronach "
            "(siatka 5 × 10 narysowana pionowo; w każdym neuronie 5 najczęstszych rzeczowników).")
@@ -916,6 +931,12 @@ def lab4():
     mixed = [k for k, v in labels.items() if not v["jednorodny"]]
     no_field = [n["neuron"] for n in neurons if n["rzeczowniki"] and not n["pole_semantyczne"]]
     p(f"<b>Pola semantyczne.</b> Zawartość każdego neuronu oceniłem ręcznie (tabela {counters['tab']}). "
+      "Klaster uznawałem za <b>jednorodny</b>, jeśli jego najczęstsze rzeczowniki i wyraźna większość "
+      "pozostałych należą do wspólnego pola. Pojedyncze obce wyrazy nie zmieniały oceny. Wynikają "
+      "z wieloznaczności czasownika albo z tego, że rzeczownik ma tylko kilka fraz VO: np. w klastrze "
+      "trofeów #23 град trafił tam przez frazę освојити град (zdobyć miasto), a пут ma zaledwie kilka "
+      "fraz z ogólnymi czasownikami (имати, наћи). Ocena jest więc przybliżona: wiele klastrów "
+      "jednorodnych zawiera kilka takich wyrazów. "
       f"<b>{hom} klastrów jest jednorodnych</b> – ich rzeczowniki należą do wspólnego pola semantycznego; "
       f"{len(mixed)} klastrów jest mieszanych (da się wskazać dominujący motyw, ale rzeczowniki pochodzą z "
       f"różnych pól), a {len(no_field)} małe neurony (#{', #'.join(no_field)}) nie mają żadnego wspólnego "
@@ -1057,7 +1078,7 @@ def lab5():
         ("potencijal II", "tryb przypuszczający przeszły", "бих био + imiesłów", "Ја бих био читао књигу."),
         ("imperativ", "tryb rozkazujący (ti, mi, vi)", "forma syntetyczna; przeczenie: не / немој + bezok.",
          "Ти читај књигу! Немој прочитати!"),
-        ("imperativ z неka", "rozkaz dla 1. os. lp. i 3. os.", "нека + prezent", "Нека он чита књигу!"),
+        ("imperativ z нека", "rozkaz dla 1. os. lp. i 3. os.", "нека + prezent", "Нека он чита књигу!"),
         ("strona bierna", "wszystkie czasy oprócz zaprzeszłego", "бити + imiesłów bierny (+ од стране D.)",
          "Књига је прочитана од стране мог брата."),
     ]
@@ -1094,7 +1115,16 @@ def lab5():
       "znaczeniową, a każdy czasownik listę klas dozwolonych dla podmiotu i dopełnienia (np. јести: "
       "podmiot H/A – człowiek lub zwierzę, dopełnienie F – jedzenie; возити: dopełnienie V – pojazd). "
       "Podobnie przymiotniki mają listę klas, do których pasują (зелени цвет tak, зелена вест nie). "
-      "Zaimki 1. i 2. osoby mogą być tylko ludźmi.")
+      "Zaimki 1. i 2. osoby mogą być tylko ludźmi. Klasy bywają jednak za szerokie: do tekstów "
+      "i dzieł (T) należą też филм i слика, a do zwierząt (A) krowa i ryba. Bez dodatkowych "
+      "ograniczeń powstawały zdania typu „Да ли оне учитељице прочиташе његов филм?” (czytać film), "
+      "„zapalić jezioro”, „prać serce”, „szczekająca krowa” czy „chodząca ryba”. Dlatego dla "
+      "części czasowników leksykon podaje dodatkowo listę rzeczowników dozwolonych albo "
+      f"wykluczonych (słownik {mono('LIMITS')} w {mono('leksykon_svo.py')}): читати nie łączy się "
+      "z филм i слика, лајати ma za podmiot tylko пас, летети tylko птица i орао, запалити "
+      "przyjmuje tylko rzeczy, które mogą się palić (папир, кућа, село, аутомобил…), a ходати "
+      "i трчати nie przyjmują ryby. Test w rozdziale 6 sprawdza, że w 2000 losowych zdań te "
+      "ograniczenia są zachowane.")
 
     p("5.6. Wyniki", "h2")
     pairs = [(g.Pronoun("1", "sg", "m"), verbs[[v.inf for v in verbs].index("pročitati")],
@@ -1107,7 +1137,7 @@ def lab5():
           f"Wszystkie {len(rows) - 1} {odmiana(len(rows) - 1, 'forma', 'formy', 'form')} dla jednej "
           "trójki: ја + прочитати + (мој + нови + књига) (strona bierna: „Moja nowa książka została "
           "przeczytana”). Czasownik dokonany nie tworzy imperfektu ani samodzielnego prezentu; "
-          "czasownik niedokonany (читати) daje wszystkie formy.", font_size=6.4)
+          "czasownik niedokonany (читати) daje wszystkie formy.", font_size=6.4, split=True)
     combos = read_csv(os.path.join(RESULTS_DIR, "lab05", "losowe_zdania.csv"))
     rows = [["Lp", "Zdanie", "Cechy"]]
     for r in combos[:40]:
@@ -1238,9 +1268,12 @@ def conclusion():
 KOHONEN_DEAD_COMMENT = (
     "Wszystkie neurony się czegoś nauczyły. Wynika to z proporcji danych do rozmiaru sieci: na jeden "
     "neuron przypada średnio 20 rzeczowników, a szerokie sąsiedztwo na początku uczenia rozciąga całą "
-    "siatkę na obszar zajmowany przez dane, zanim neurony się wyspecjalizują. Najmniejsze klastry "
-    "(3–7 rzeczowników) leżą na granicach dużych skupień i zbierają rzeczowniki o nietypowych "
-    "profilach – to neurony, które nauczyły się „niewiele”: nie reprezentują żadnego pola znaczeniowego.")
+    "siatkę na obszar zajmowany przez dane, zanim neurony się wyspecjalizują. Cztery najmniejsze "
+    "klastry (#10 – 3 rzeczowniki, #24 – 5, #1 – 6, #16 – 7) zbierają rzeczowniki o nietypowych "
+    "profilach – to neurony, które nauczyły się „niewiele”: nie reprezentują żadnego pola "
+    "znaczeniowego. Mały rozmiar nie przesądza jednak o braku pola: równie mały klaster #28 "
+    "(7 rzeczowników: породица, обичај, контакт, унија, споразум…) ma spójne pole "
+    "„porozumienia i związki”.")
 KOHONEN_INTERPRETATION = (
     "<b>Ocena klastrów.</b> Sieć rzeczywiście spontanicznie wytworzyła klastry, w których rzeczowniki "
     "należą do wspólnego pola semantycznego. Najbardziej jednorodne są klastry wyznaczone przez "
@@ -1262,7 +1295,7 @@ KOHONEN_INTERPRETATION = (
     "<b>nazwy</b> (добити – otrzymać): име, облик, значење, изглед."
     "<br/><b>Topologia.</b> Pokrewne pola leżą obok siebie: dwa neurony skutków negatywnych sąsiadują "
     "z procesami i zmianami, pola „prawa i status” i „nazwy otrzymywane” są w sąsiednich neuronach "
-    "dolnego wiersza, a „państwa i instytucje” stykają się z „grupami i organizacjami”."
+    "prawej kolumny mapy (#43, #44), a „państwa i instytucje” stykają się z „grupami i organizacjami”."
     "<br/><b>Ograniczenia.</b> 11 klastrów uznałem za niejednorodne. Są to głównie neurony "
     "czasowników o bardzo ogólnym znaczeniu (укључивати – obejmować, чинити – stanowić, давати – dawać, "
     "немати – nie mieć), które przyjmują dopełnienia z dowolnego pola. Rzeczowniki konkretne "
